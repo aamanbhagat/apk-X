@@ -1,12 +1,12 @@
 import type { MetadataRoute } from 'next';
 import { CURATED_COLLECTIONS } from '@/data/collections';
-import { getAllEntries, getCategories, getDevelopers, getPosts } from '@/lib/data/repository';
+import { getAllEntries, getCategoriesWithCounts, getDevelopers, getPosts } from '@/lib/data/repository';
 import { SITE_CONFIG } from '@/lib/seo/config';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [entries, categories, developers, posts] = await Promise.all([
     getAllEntries(),
-    getCategories(),
+    getCategoriesWithCounts(),
     getDevelopers(),
     getPosts(),
   ]);
@@ -37,12 +37,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.85,
   }));
 
-  const categoryRoutes: MetadataRoute.Sitemap = categories.map((cat) => ({
-    url: `${SITE_CONFIG.url}/${cat.kind === 'game' ? 'games' : 'apps'}/${cat.slug}`,
-    lastModified: now,
-    changeFrequency: 'weekly',
-    priority: 0.85,
-  }));
+  const categoryRoutes: MetadataRoute.Sitemap = categories
+    .filter((cat) => cat.count > 0)
+    .map((cat) => ({
+      url: `${SITE_CONFIG.url}/${cat.kind === 'game' ? 'games' : 'apps'}/${cat.slug}`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    }));
 
   const appRoutes: MetadataRoute.Sitemap = entries.map((entry) => ({
     url: `${SITE_CONFIG.url}/${entry.kind}/${entry.slug}`,

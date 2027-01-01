@@ -7,7 +7,7 @@ export const SITE_CONFIG = {
     process.env.NEXT_PUBLIC_SITE_URL || 'https://apk-x-store.cloud.run'
   ).replace(/\/$/, ''),
   locale: 'en_US',
-  email: 'dmca@apk-x.example.com',
+  email: '',
   twitterHandle: '@apkx_official',
   foundedYear: 2027,
 } as const;

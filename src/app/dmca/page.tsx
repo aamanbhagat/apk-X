@@ -19,8 +19,13 @@ export default function DmcaPage() {
         <p>
           {SITE_CONFIG.name} respects the intellectual property rights of developers and publishers.
           If you are a copyright owner or authorized agent and believe content on this site
-          infringes your rights, please submit a notice below or email{' '}
-          <strong className="mono">{SITE_CONFIG.email}</strong>.
+          infringes your rights, please submit a notice using the form below
+          {SITE_CONFIG.email ? (
+            <>
+              {' '}or email <strong className="mono">{SITE_CONFIG.email}</strong>
+            </>
+          ) : null}
+          .
         </p>
       </header>
       <SubmissionForm

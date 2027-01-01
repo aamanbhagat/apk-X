@@ -754,7 +754,7 @@ export const APPS: AppEntry[] = [
       "Cross-Platform file sharing solution via WiFi."
     ],
     "categorySlug": "tools",
-    "developerSlug": "apache-license-2-0",
+    "developerSlug": "localsend-team",
     "license": "Apache License 2.0",
     "websiteUrl": "https://localsend.org",
     "sourceCodeUrl": "https://github.com/localsend/localsend",
@@ -948,7 +948,7 @@ export const APPS: AppEntry[] = [
       "Terminal emulator with packages"
     ],
     "categorySlug": "tools",
-    "developerSlug": "gnu-general-public-license-v3-0-only",
+    "developerSlug": "termux",
     "license": "GNU General Public License v3.0 only",
     "websiteUrl": "https://termux.com",
     "sourceCodeUrl": "https://github.com/termux/termux-app",
@@ -1530,7 +1530,7 @@ export const APPS: AppEntry[] = [
       "Easy-to-use, flexible and open-source podcast manager and player"
     ],
     "categorySlug": "music-video",
-    "developerSlug": "info-antennapod-org",
+    "developerSlug": "antennapod",
     "license": "GNU General Public License v3.0 only",
     "websiteUrl": "https://antennapod.org",
     "sourceCodeUrl": "https://github.com/AntennaPod/AntennaPod",
@@ -2110,7 +2110,7 @@ export const APPS: AppEntry[] = [
       "Media center"
     ],
     "categorySlug": "music-video",
-    "developerSlug": "gnu-general-public-license-v2-0-or-later",
+    "developerSlug": "xbmc-foundation",
     "license": "GNU General Public License v2.0 or later",
     "websiteUrl": "https://kodi.tv/",
     "sourceCodeUrl": "https://github.com/xbmc/xbmc",
@@ -2658,7 +2658,7 @@ export const APPS: AppEntry[] = [
       "Synchronization client"
     ],
     "categorySlug": "office",
-    "developerSlug": "gnu-general-public-license-v2-0-only",
+    "developerSlug": "nextcloud-gmbh",
     "license": "GNU General Public License v2.0 only",
     "websiteUrl": "https://nextcloud.com",
     "sourceCodeUrl": "https://github.com/nextcloud/android",
@@ -4784,7 +4784,7 @@ export const APPS: AppEntry[] = [
       "Video/Audio downloader designed and themed with Material You"
     ],
     "categorySlug": "music-video",
-    "developerSlug": "gnu-general-public-license-v3-0-only",
+    "developerSlug": "junkfood02",
     "license": "GNU General Public License v3.0 only",
     "websiteUrl": "https://f-droid.org/en/packages/com.junkfood.seal/",
     "sourceCodeUrl": "https://github.com/JunkFood02/Seal",
@@ -5553,7 +5553,7 @@ export const APPS: AppEntry[] = [
       "Get Android app updates directly from the source"
     ],
     "categorySlug": "tools",
-    "developerSlug": "gnu-general-public-license-v3-0-only",
+    "developerSlug": "imranr98",
     "license": "GNU General Public License v3.0 only",
     "websiteUrl": "https://f-droid.org/en/packages/dev.imranr.obtainium.fdroid/",
     "sourceCodeUrl": "https://github.com/ImranR98/Obtainium",
@@ -6909,7 +6909,7 @@ export const APPS: AppEntry[] = [
       "The official app for Wikipedia, the world’s largest source of information."
     ],
     "categorySlug": "education",
-    "developerSlug": "apache-license-2-0",
+    "developerSlug": "wikimedia-foundation",
     "license": "Apache License 2.0",
     "websiteUrl": "https://www.mediawiki.org/wiki/Wikimedia_Apps",
     "sourceCodeUrl": "https://github.com/wikimedia/apps-android-wikipedia",
@@ -7681,7 +7681,7 @@ export const APPS: AppEntry[] = [
       "Alternative frontend for YouTube with focus on privacy"
     ],
     "categorySlug": "music-video",
-    "developerSlug": "gnu-general-public-license-v3-0-or-later",
+    "developerSlug": "libretube",
     "license": "GNU General Public License v3.0 or later",
     "websiteUrl": "https://libre-tube.github.io",
     "sourceCodeUrl": "https://github.com/libre-tube/LibreTube",

@@ -31,10 +31,10 @@ export const DEVELOPERS: Developer[] = [
   },
   {
     "slug": "shattered",
-    "name": "Shattered",
+    "name": "Shattered Pixel",
     "country": "Open Source",
     "website": "https://ShatteredPixel.com",
-    "bio": "Open-source maintainers publishing Shattered Pixel Dungeon (GNU General Public License v3.0 only)."
+    "bio": "Independent open-source developer of Shattered Pixel Dungeon."
   },
   {
     "slug": "supertuxkart",
@@ -80,17 +80,17 @@ export const DEVELOPERS: Developer[] = [
   },
   {
     "slug": "tux",
-    "name": "Tux",
+    "name": "Tux Paint Developers",
     "country": "Open Source",
     "website": "http://tuxpaint.org",
-    "bio": "Open-source maintainers publishing Tux Paint (GNU General Public License v2.0 or later)."
+    "bio": "Open-source maintainers publishing Tux Paint."
   },
   {
     "slug": "vlc",
-    "name": "VLC",
+    "name": "VideoLAN",
     "country": "Open Source",
     "website": "https://www.videolan.org/vlc/download-android.html",
-    "bio": "Open-source maintainers publishing VLC (GNU General Public License v3.0 only)."
+    "bio": "Non-profit open-source organization behind VLC media player."
   },
   {
     "slug": "team-newpipe",
@@ -101,10 +101,10 @@ export const DEVELOPERS: Developer[] = [
   },
   {
     "slug": "fennec",
-    "name": "Fennec",
+    "name": "Fennec F-Droid",
     "country": "Open Source",
     "website": "https://support.mozilla.org/products/mobile",
-    "bio": "Open-source maintainers publishing Fennec F-Droid (Mozilla Public License 2.0)."
+    "bio": "Open-source maintainers publishing the Fennec F-Droid browser."
   },
   {
     "slug": "duckduckgo",
@@ -112,20 +112,6 @@ export const DEVELOPERS: Developer[] = [
     "country": "Open Source",
     "website": "https://duckduckgo.com/app",
     "bio": "Open-source maintainers publishing DuckDuckGo Privacy Browser (Apache License 2.0)."
-  },
-  {
-    "slug": "apache-license-2-0",
-    "name": "Apache License 2.0",
-    "country": "Open Source",
-    "website": "https://localsend.org",
-    "bio": "Open-source maintainers publishing LocalSend (Apache License 2.0)."
-  },
-  {
-    "slug": "gnu-general-public-license-v3-0-only",
-    "name": "GNU General Public License v3.0 only",
-    "country": "Open Source",
-    "website": "https://termux.com",
-    "bio": "Open-source maintainers publishing Termux (GNU General Public License v3.0 only)."
   },
   {
     "slug": "kunzisoft",
@@ -142,32 +128,18 @@ export const DEVELOPERS: Developer[] = [
     "bio": "Open-source maintainers publishing Aegis Authenticator (GNU General Public License v3.0 only)."
   },
   {
-    "slug": "info-antennapod-org",
-    "name": "info@antennapod.org",
-    "country": "Open Source",
-    "website": "https://antennapod.org",
-    "bio": "Open-source maintainers publishing AntennaPod (GNU General Public License v3.0 only)."
-  },
-  {
     "slug": "organic",
-    "name": "Organic",
+    "name": "Organic Maps",
     "country": "Open Source",
     "website": "https://organicmaps.app/",
-    "bio": "Open-source maintainers publishing Organic Maps (Apache License 2.0)."
+    "bio": "Open-source maintainers publishing Organic Maps."
   },
   {
     "slug": "osmand",
-    "name": "OsmAnd~",
+    "name": "OsmAnd",
     "country": "Open Source",
     "website": "https://osmand.net",
-    "bio": "Open-source maintainers publishing OsmAnd~ (GNU General Public License v3.0 only)."
-  },
-  {
-    "slug": "gnu-general-public-license-v2-0-or-later",
-    "name": "GNU General Public License v2.0 or later",
-    "country": "Open Source",
-    "website": "https://kodi.tv/",
-    "bio": "Open-source maintainers publishing Kodi (GNU General Public License v2.0 or later)."
+    "bio": "Open-source maintainers publishing OsmAnd offline maps and navigation."
   },
   {
     "slug": "jellyfin",
@@ -184,13 +156,6 @@ export const DEVELOPERS: Developer[] = [
     "bio": "Open-source maintainers publishing KDE Connect (GNU General Public License v3.0 only)."
   },
   {
-    "slug": "gnu-general-public-license-v2-0-only",
-    "name": "GNU General Public License v2.0 only",
-    "country": "Open Source",
-    "website": "https://nextcloud.com",
-    "bio": "Open-source maintainers publishing Nextcloud (GNU General Public License v2.0 only)."
-  },
-  {
     "slug": "koreader",
     "name": "KOReader",
     "country": "Open Source",
@@ -199,24 +164,24 @@ export const DEVELOPERS: Developer[] = [
   },
   {
     "slug": "thunderbird",
-    "name": "Thunderbird:",
+    "name": "Thunderbird",
     "country": "Open Source",
     "website": "https://thunderbird.net",
-    "bio": "Open-source maintainers publishing Thunderbird: Free Your Inbox (Apache License 2.0)."
+    "bio": "Open-source maintainers publishing Thunderbird for Android."
   },
   {
     "slug": "k-9",
-    "name": "K-9",
+    "name": "K-9 Mail",
     "country": "Open Source",
     "website": "https://k9mail.app/",
-    "bio": "Open-source maintainers publishing K-9 Mail (Apache License 2.0)."
+    "bio": "Open-source maintainers publishing K-9 Mail for Android."
   },
   {
     "slug": "breezy",
-    "name": "Breezy",
+    "name": "Breezy Weather",
     "country": "Open Source",
     "website": "https://f-droid.org/en/packages/org.breezyweather/",
-    "bio": "Open-source maintainers publishing Breezy Weather (GNU Lesser General Public License v3.0 only)."
+    "bio": "Open-source maintainers publishing Breezy Weather."
   },
   {
     "slug": "fossify",
@@ -308,13 +273,6 @@ export const DEVELOPERS: Developer[] = [
     "country": "Open Source",
     "website": "https://f-droid.org/en/packages/app.olauncher/",
     "bio": "Open-source maintainers publishing Olauncher (GNU General Public License v3.0 only)."
-  },
-  {
-    "slug": "gnu-general-public-license-v3-0-or-later",
-    "name": "GNU General Public License v3.0 or later",
-    "country": "Open Source",
-    "website": "https://libre-tube.github.io",
-    "bio": "Open-source maintainers publishing LibreTube (GNU General Public License v3.0 or later)."
   },
   {
     "slug": "mojang-studios",
@@ -427,5 +385,68 @@ export const DEVELOPERS: Developer[] = [
     "country": "Global",
     "website": "https://play.google.com/store/apps/details?id=com.adobe.lrmobile",
     "bio": "Official publisher of Adobe Lightroom Photo Editor on Google Play."
+  },
+  {
+    "slug": "localsend-team",
+    "name": "LocalSend",
+    "country": "Open Source",
+    "website": "https://localsend.org",
+    "bio": "Open-source maintainers publishing LocalSend cross-platform file sharing."
+  },
+  {
+    "slug": "wikimedia-foundation",
+    "name": "Wikimedia Foundation",
+    "country": "Open Source",
+    "website": "https://www.wikimedia.org/",
+    "bio": "Non-profit foundation behind the official Wikipedia Android app."
+  },
+  {
+    "slug": "termux",
+    "name": "Termux",
+    "country": "Open Source",
+    "website": "https://termux.dev",
+    "bio": "Open-source maintainers publishing the Termux terminal emulator for Android."
+  },
+  {
+    "slug": "junkfood02",
+    "name": "JunkFood02",
+    "country": "Open Source",
+    "website": "https://github.com/JunkFood02/Seal",
+    "bio": "Open-source maintainer publishing Seal video/audio downloader."
+  },
+  {
+    "slug": "imranr98",
+    "name": "ImranR98",
+    "country": "Open Source",
+    "website": "https://github.com/ImranR98/Obtainium",
+    "bio": "Open-source maintainer publishing Obtainium app updater."
+  },
+  {
+    "slug": "xbmc-foundation",
+    "name": "XBMC Foundation",
+    "country": "Open Source",
+    "website": "https://kodi.tv/",
+    "bio": "Non-profit organization behind the Kodi media center."
+  },
+  {
+    "slug": "nextcloud-gmbh",
+    "name": "Nextcloud GmbH",
+    "country": "Open Source",
+    "website": "https://nextcloud.com",
+    "bio": "Open-source developers behind the Nextcloud Android client."
+  },
+  {
+    "slug": "libretube",
+    "name": "LibreTube",
+    "country": "Open Source",
+    "website": "https://libre-tube.github.io",
+    "bio": "Open-source maintainers publishing LibreTube for Android."
+  },
+  {
+    "slug": "antennapod",
+    "name": "AntennaPod",
+    "country": "Open Source",
+    "website": "https://antennapod.org",
+    "bio": "Open-source maintainers publishing AntennaPod podcast player."
   }
 ];

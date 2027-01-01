@@ -22,12 +22,16 @@ export async function generateMetadata({
   params: Promise<{ category: string }>;
 }): Promise<Metadata> {
   const { category: slug } = await params;
-  const cat = await getCategoryBySlug(slug, 'game');
+  const [cat, res] = await Promise.all([
+    getCategoryBySlug(slug, 'game'),
+    getApps({ kind: 'game', categorySlug: slug, limit: 1 }),
+  ]);
   if (!cat) return {};
   return buildPageMetadata({
     title: cat.seoTitle,
     description: cat.description,
     path: `/games/${cat.slug}`,
+    noIndex: res.total === 0,
   });
 }
 

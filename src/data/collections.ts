@@ -13,7 +13,7 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
   {
     slug: 'open-source-direct-apks',
     title: 'Open-Source Direct APKs',
-    seoTitle: 'Verified Open-Source Android APKs (Direct F-Droid Downloads)',
+    seoTitle: 'Open-Source Android APKs — Direct Downloads',
     description:
       '50+ real, freely licensed open-source Android apps and games with direct official APK downloads and archived previous versions.',
     badge: 'Direct APK',

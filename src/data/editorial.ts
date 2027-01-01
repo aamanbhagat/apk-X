@@ -60,7 +60,7 @@ export const EDITORIAL_POSTS: EditorialPost[] = [
     slug: 'arm64-v8a-vs-armeabi-v7a-explained',
     kind: 'guide',
     category: 'Useful Tips',
-    title: 'arm64-v8a vs armeabi-v7a: Which Android APK Should You Download?',
+    title: 'arm64-v8a vs armeabi-v7a: Which APK to Pick?',
     excerpt:
       'Learn how to pick the right CPU architecture build for your phone, tablet, or Android emulator to prevent "App not installed" errors.',
     coverUrl: '/images/banners/hero-games.jpg',
@@ -89,7 +89,7 @@ export const EDITORIAL_POSTS: EditorialPost[] = [
     slug: 'android-16-security-changes-sideloading',
     kind: 'news',
     category: 'Android',
-    title: 'What Android 16 Changes for Power Users & Verified APK Installs',
+    title: 'Android 16 Changes for Verified APK Installs',
     excerpt:
       'New predictive back transitions, clearer runtime permission prompts, and improved SHA-256 package transparency make sideloading smoother and safer.',
     coverUrl: '/images/banners/hero-apps.jpg',
