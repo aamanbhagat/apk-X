@@ -125,7 +125,7 @@ export function HeaderClient({ gameCategories, appCategories }: HeaderClientProp
               href="/mods"
               className={`${styles.navLink} ${pathname === '/mods' ? styles.navLinkActive : ''}`}
             >
-              MODs
+              Direct APKs
             </Link>
             <Link
               href="/updates"

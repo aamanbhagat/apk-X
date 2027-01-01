@@ -82,6 +82,7 @@ export default async function DownloadPage({
         title={app.title}
         packageName={app.packageName}
         version={selectedVersion}
+        verificationUrl={app.fdroidUrl || app.officialStoreUrl || app.websiteUrl}
       />
 
       {app.previousVersions.length > 0 && (

@@ -5,7 +5,7 @@ import { getAppBySlug, getApps } from '@/lib/data/repository';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 
 export async function generateStaticParams() {
-  const games = await getApps({ kind: 'game', limit: 48 });
+  const games = await getApps({ kind: 'game', limit: 200 });
   return games.items.map((g) => ({ slug: g.slug }));
 }
 
@@ -17,13 +17,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const app = await getAppBySlug(slug, 'game');
   if (!app) return {};
-  const modPart = app.modLabel ? ` (${app.modLabel})` : '';
   return buildPageMetadata({
-    title: `Download ${app.title}${modPart} ${app.latestVersion.version} APK for Android`,
-    description: app.shortDescription,
+    title: app.seo.title,
+    description: app.seo.description,
     path: `/game/${app.slug}`,
     image: app.iconUrl,
-    keywords: app.tags,
+    keywords: app.seo.keywords,
   });
 }
 

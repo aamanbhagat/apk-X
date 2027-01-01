@@ -23,7 +23,7 @@ export default function RequestAppPage() {
       <SubmissionForm
         kind="request-app"
         subjectLabel="App or Game Title"
-        subjectPlaceholder="e.g. Drift Horizon Online v4.12.1"
+        subjectPlaceholder="e.g. VLC for Android v3.7.3"
         detailsPlaceholder="Mention Android version, architecture (arm64-v8a / universal), and whether you need a MOD or original build."
         includeUrl
         submitLabel="Submit App Request"

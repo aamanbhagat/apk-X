@@ -2,87 +2,430 @@ import type { Developer } from '@/types/catalog';
 
 export const DEVELOPERS: Developer[] = [
   {
-    slug: 'apex-interactive',
-    name: 'Apex Interactive',
-    country: 'Sweden',
-    website: 'https://example.com/apex-interactive',
-    bio: 'Independent mobile racing and physics studio crafting high-frame-rate drift and motorsport experiences for Android.',
+    "slug": "henrik-rydg-rd",
+    "name": "Henrik Rydgård",
+    "country": "Open Source",
+    "website": "https://www.ppsspp.org/",
+    "bio": "Open-source maintainers publishing PPSSPP (GNU General Public License v2.0 or later)."
   },
   {
-    slug: 'kuro-forge',
-    name: 'Kuro Forge Studio',
-    country: 'Japan',
-    website: 'https://example.com/kuro-forge',
-    bio: 'Action-RPG specialists focused on tight parry mechanics, stylized art direction, and offline campaign depth.',
+    "slug": "dolphin",
+    "name": "Dolphin",
+    "country": "Open Source",
+    "website": "https://dolphin-emu.org/",
+    "bio": "Open-source maintainers publishing Dolphin Emulator (GNU General Public License v2.0 or later)."
   },
   {
-    slug: 'meadowlark-games',
-    name: 'Meadowlark Games',
-    country: 'Finland',
-    website: 'https://example.com/meadowlark',
-    bio: 'Cozy simulation developers creating relaxing farming valleys and community-driven town builders.',
+    "slug": "libretro",
+    "name": "libretro",
+    "country": "Open Source",
+    "website": "http://www.libretro.com",
+    "bio": "Open-source maintainers publishing RetroArch (GNU General Public License v3.0 only)."
   },
   {
-    slug: 'citadel-works',
-    name: 'Citadel Works',
-    country: 'Poland',
-    website: 'https://example.com/citadel-works',
-    bio: 'Strategy and tower-defense veterans building tactical medieval campaigns with zero pay-to-win walls.',
+    "slug": "mindustry",
+    "name": "Mindustry",
+    "country": "Open Source",
+    "website": "https://anuke.itch.io/mindustry",
+    "bio": "Open-source maintainers publishing Mindustry (GNU General Public License v3.0 or later)."
   },
   {
-    slug: 'brightgem-lab',
-    name: 'BrightGem Lab',
-    country: 'Canada',
-    website: 'https://example.com/brightgem',
-    bio: 'Casual puzzle designers crafting crisp, colorblind-friendly match-3 and tile-matching games.',
+    "slug": "shattered",
+    "name": "Shattered",
+    "country": "Open Source",
+    "website": "https://ShatteredPixel.com",
+    "bio": "Open-source maintainers publishing Shattered Pixel Dungeon (GNU General Public License v3.0 only)."
   },
   {
-    slug: 'pitchline-sports',
-    name: 'Pitchline Sports',
-    country: 'United Kingdom',
-    website: 'https://example.com/pitchline',
-    bio: 'Sports simulation creators known for responsive touch dribbling, realistic stadium physics, and league depth.',
+    "slug": "supertuxkart",
+    "name": "SuperTuxKart",
+    "country": "Open Source",
+    "website": "https://supertuxkart.net/Main_Page",
+    "bio": "Open-source maintainers publishing SuperTuxKart (GNU General Public License v3.0 only)."
   },
   {
-    slug: 'stratosphere-arcades',
-    name: 'Stratosphere Arcades',
-    country: 'Germany',
-    website: 'https://example.com/stratosphere',
-    bio: 'Classic arcade shooters and reflex-driven runners optimized for 120Hz Android displays.',
+    "slug": "yair-morgenstern",
+    "name": "Yair Morgenstern",
+    "country": "Open Source",
+    "website": "https://f-droid.org/en/packages/com.unciv.app/",
+    "bio": "Open-source maintainers publishing Unciv (Mozilla Public License 2.0)."
   },
   {
-    slug: 'voxelcraft-collective',
-    name: 'VoxelCraft Collective',
-    country: 'Netherlands',
-    website: 'https://example.com/voxelcraft',
-    bio: 'Open-world sandbox builders passionate about creative survival loops and cross-device worlds.',
+    "slug": "openttd",
+    "name": "OpenTTD",
+    "country": "Open Source",
+    "website": "https://f-droid.org/en/packages/org.openttd.fdroid/",
+    "bio": "Open-source maintainers publishing OpenTTD (GNU Lesser General Public License v2.1 or later)."
   },
   {
-    slug: 'veridian-security',
-    name: 'Veridian Security Lab',
-    country: 'Switzerland',
-    website: 'https://example.com/veridian',
-    bio: 'Privacy-first utility engineers delivering fast WireGuard VPNs, DNS shields, and open audit reports.',
+    "slug": "andor-s-trail-project-team",
+    "name": "Andor's Trail Project Team",
+    "country": "Open Source",
+    "website": "https://andorstrail.com",
+    "bio": "Open-source maintainers publishing Andor's Trail (GNU General Public License v2.0 only)."
   },
   {
-    slug: 'framecraft-apps',
-    name: 'FrameCraft Labs',
-    country: 'United States',
-    website: 'https://example.com/framecraft',
-    bio: 'Mobile video and photo tooling team focused on hardware-accelerated timelines and color precision.',
+    "slug": "open-sudoku-developers",
+    "name": "Open Sudoku developers",
+    "country": "Open Source",
+    "website": "https://opensudoku.moire.org/",
+    "bio": "Open-source maintainers publishing Open Sudoku (GNU General Public License v3.0 or later)."
   },
   {
-    slug: 'nordic-utils',
-    name: 'Nordic Utilities',
-    country: 'Norway',
-    website: 'https://example.com/nordic-utils',
-    bio: 'Lightweight, battery-friendly Android utilities including file managers, launchers, and media players.',
+    "slug": "tobias-bielefeld",
+    "name": "Tobias Bielefeld",
+    "country": "Open Source",
+    "website": "https://f-droid.org/en/packages/de.tobiasbielefeld.solitaire/",
+    "bio": "Open-source maintainers publishing Simple Solitaire Collection (GNU General Public License v3.0 or later)."
   },
   {
-    slug: 'pulse-labs',
-    name: 'Pulse Health & Audio',
-    country: 'India',
-    website: 'https://example.com/pulse-labs',
-    bio: 'Creators of distraction-free fitness trackers, weather radar tools, and hi-fi Android audio apps.',
+    "slug": "tux",
+    "name": "Tux",
+    "country": "Open Source",
+    "website": "http://tuxpaint.org",
+    "bio": "Open-source maintainers publishing Tux Paint (GNU General Public License v2.0 or later)."
   },
+  {
+    "slug": "vlc",
+    "name": "VLC",
+    "country": "Open Source",
+    "website": "https://www.videolan.org/vlc/download-android.html",
+    "bio": "Open-source maintainers publishing VLC (GNU General Public License v3.0 only)."
+  },
+  {
+    "slug": "team-newpipe",
+    "name": "Team NewPipe",
+    "country": "Open Source",
+    "website": "https://newpipe.net",
+    "bio": "Open-source maintainers publishing NewPipe (GNU General Public License v3.0 or later)."
+  },
+  {
+    "slug": "fennec",
+    "name": "Fennec",
+    "country": "Open Source",
+    "website": "https://support.mozilla.org/products/mobile",
+    "bio": "Open-source maintainers publishing Fennec F-Droid (Mozilla Public License 2.0)."
+  },
+  {
+    "slug": "duckduckgo",
+    "name": "DuckDuckGo",
+    "country": "Open Source",
+    "website": "https://duckduckgo.com/app",
+    "bio": "Open-source maintainers publishing DuckDuckGo Privacy Browser (Apache License 2.0)."
+  },
+  {
+    "slug": "apache-license-2-0",
+    "name": "Apache License 2.0",
+    "country": "Open Source",
+    "website": "https://localsend.org",
+    "bio": "Open-source maintainers publishing LocalSend (Apache License 2.0)."
+  },
+  {
+    "slug": "gnu-general-public-license-v3-0-only",
+    "name": "GNU General Public License v3.0 only",
+    "country": "Open Source",
+    "website": "https://termux.com",
+    "bio": "Open-source maintainers publishing Termux (GNU General Public License v3.0 only)."
+  },
+  {
+    "slug": "kunzisoft",
+    "name": "Kunzisoft",
+    "country": "Open Source",
+    "website": "https://www.keepassdx.com",
+    "bio": "Open-source maintainers publishing KeePassDX Passkey Vault (GNU General Public License v3.0 or later)."
+  },
+  {
+    "slug": "beem-development",
+    "name": "Beem Development",
+    "country": "Open Source",
+    "website": "https://getaegis.app",
+    "bio": "Open-source maintainers publishing Aegis Authenticator (GNU General Public License v3.0 only)."
+  },
+  {
+    "slug": "info-antennapod-org",
+    "name": "info@antennapod.org",
+    "country": "Open Source",
+    "website": "https://antennapod.org",
+    "bio": "Open-source maintainers publishing AntennaPod (GNU General Public License v3.0 only)."
+  },
+  {
+    "slug": "organic",
+    "name": "Organic",
+    "country": "Open Source",
+    "website": "https://organicmaps.app/",
+    "bio": "Open-source maintainers publishing Organic Maps (Apache License 2.0)."
+  },
+  {
+    "slug": "osmand",
+    "name": "OsmAnd~",
+    "country": "Open Source",
+    "website": "https://osmand.net",
+    "bio": "Open-source maintainers publishing OsmAnd~ (GNU General Public License v3.0 only)."
+  },
+  {
+    "slug": "gnu-general-public-license-v2-0-or-later",
+    "name": "GNU General Public License v2.0 or later",
+    "country": "Open Source",
+    "website": "https://kodi.tv/",
+    "bio": "Open-source maintainers publishing Kodi (GNU General Public License v2.0 or later)."
+  },
+  {
+    "slug": "jellyfin",
+    "name": "Jellyfin",
+    "country": "Open Source",
+    "website": "https://jellyfin.org/",
+    "bio": "Open-source maintainers publishing Jellyfin (GNU General Public License v2.0 or later)."
+  },
+  {
+    "slug": "kde",
+    "name": "KDE",
+    "country": "Open Source",
+    "website": "https://kdeconnect.kde.org/",
+    "bio": "Open-source maintainers publishing KDE Connect (GNU General Public License v3.0 only)."
+  },
+  {
+    "slug": "gnu-general-public-license-v2-0-only",
+    "name": "GNU General Public License v2.0 only",
+    "country": "Open Source",
+    "website": "https://nextcloud.com",
+    "bio": "Open-source maintainers publishing Nextcloud (GNU General Public License v2.0 only)."
+  },
+  {
+    "slug": "koreader",
+    "name": "KOReader",
+    "country": "Open Source",
+    "website": "https://koreader.rocks/",
+    "bio": "Open-source maintainers publishing KOReader (GNU Affero General Public License v3.0 only)."
+  },
+  {
+    "slug": "thunderbird",
+    "name": "Thunderbird:",
+    "country": "Open Source",
+    "website": "https://thunderbird.net",
+    "bio": "Open-source maintainers publishing Thunderbird: Free Your Inbox (Apache License 2.0)."
+  },
+  {
+    "slug": "k-9",
+    "name": "K-9",
+    "country": "Open Source",
+    "website": "https://k9mail.app/",
+    "bio": "Open-source maintainers publishing K-9 Mail (Apache License 2.0)."
+  },
+  {
+    "slug": "breezy",
+    "name": "Breezy",
+    "country": "Open Source",
+    "website": "https://f-droid.org/en/packages/org.breezyweather/",
+    "bio": "Open-source maintainers publishing Breezy Weather (GNU Lesser General Public License v3.0 only)."
+  },
+  {
+    "slug": "fossify",
+    "name": "Fossify",
+    "country": "Open Source",
+    "website": "https://www.fossify.org",
+    "bio": "Open-source maintainers publishing Fossify File Manager (GNU General Public License v3.0 only)."
+  },
+  {
+    "slug": "team-amaze",
+    "name": "Team Amaze",
+    "country": "Open Source",
+    "website": "https://teamamaze.xyz",
+    "bio": "Open-source maintainers publishing Amaze File Manager (GNU General Public License v3.0 or later)."
+  },
+  {
+    "slug": "rahul-kumar-patel",
+    "name": "Rahul Kumar Patel",
+    "country": "Open Source",
+    "website": "http://auroraoss.com",
+    "bio": "Open-source maintainers publishing Aurora Store (GNU General Public License v3.0 or later)."
+  },
+  {
+    "slug": "f-droid",
+    "name": "F-Droid",
+    "country": "Open Source",
+    "website": "https://f-droid.org",
+    "bio": "Open-source maintainers publishing F-Droid (GNU General Public License v3.0 or later)."
+  },
+  {
+    "slug": "heliboard",
+    "name": "HeliBoard",
+    "country": "Open Source",
+    "website": "https://f-droid.org/en/packages/helium314.keyboard/",
+    "bio": "Open-source maintainers publishing HeliBoard (GNU General Public License v3.0 only)."
+  },
+  {
+    "slug": "mark-harman",
+    "name": "Mark Harman",
+    "country": "Open Source",
+    "website": "https://opencamera.org.uk/",
+    "bio": "Open-source maintainers publishing Open Camera (GNU General Public License v3.0 or later)."
+  },
+  {
+    "slug": "joplin",
+    "name": "Joplin",
+    "country": "Open Source",
+    "website": "https://joplinapp.org/",
+    "bio": "Open-source maintainers publishing Joplin (MIT License)."
+  },
+  {
+    "slug": "ankidroid-open-source-team",
+    "name": "AnkiDroid Open Source Team",
+    "country": "Open Source",
+    "website": "https://ankidroid.org/docs/help.html",
+    "bio": "Open-source maintainers publishing AnkiDroid: Flashcards (GNU Affero General Public License v3.0 or later)."
+  },
+  {
+    "slug": "yaroslav-pronin",
+    "name": "Yaroslav Pronin",
+    "country": "Open Source",
+    "website": "https://f-droid.org/en/packages/org.proninyaroslav.libretorrent/",
+    "bio": "Open-source maintainers publishing LibreTorrent (GNU General Public License v3.0 or later)."
+  },
+  {
+    "slug": "element-creations-ltd",
+    "name": "Element Creations Ltd.",
+    "country": "Open Source",
+    "website": "https://element.io/",
+    "bio": "Open-source maintainers publishing Element Classic (GNU Affero General Public License v3.0 or later)."
+  },
+  {
+    "slug": "alex-baker",
+    "name": "Alex Baker",
+    "country": "Open Source",
+    "website": "https://tasks.org",
+    "bio": "Open-source maintainers publishing Tasks.org: Open-source To-Do Lists & Reminders (GNU General Public License v3.0 only)."
+  },
+  {
+    "slug": "mullvad",
+    "name": "Mullvad",
+    "country": "Open Source",
+    "website": "https://mullvad.net",
+    "bio": "Open-source maintainers publishing Mullvad VPN: privacy is a universal right (GNU General Public License v3.0 or later)."
+  },
+  {
+    "slug": "tanuj-m",
+    "name": "Tanuj M.",
+    "country": "Open Source",
+    "website": "https://f-droid.org/en/packages/app.olauncher/",
+    "bio": "Open-source maintainers publishing Olauncher (GNU General Public License v3.0 only)."
+  },
+  {
+    "slug": "gnu-general-public-license-v3-0-or-later",
+    "name": "GNU General Public License v3.0 or later",
+    "country": "Open Source",
+    "website": "https://libre-tube.github.io",
+    "bio": "Open-source maintainers publishing LibreTube (GNU General Public License v3.0 or later)."
+  },
+  {
+    "slug": "mojang-studios",
+    "name": "Mojang Studios",
+    "country": "Global",
+    "website": "https://play.google.com/store/apps/details?id=com.mojang.minecraftpe",
+    "bio": "Official publisher of Minecraft on Google Play."
+  },
+  {
+    "slug": "roblox-corporation",
+    "name": "Roblox Corporation",
+    "country": "Global",
+    "website": "https://play.google.com/store/apps/details?id=com.roblox.client",
+    "bio": "Official publisher of Roblox on Google Play."
+  },
+  {
+    "slug": "sybo-games",
+    "name": "SYBO Games",
+    "country": "Global",
+    "website": "https://play.google.com/store/apps/details?id=com.kiloo.subwaysurf",
+    "bio": "Official publisher of Subway Surfers on Google Play."
+  },
+  {
+    "slug": "supercell",
+    "name": "Supercell",
+    "country": "Global",
+    "website": "https://play.google.com/store/apps/details?id=com.supercell.clashofclans",
+    "bio": "Official publisher of Clash of Clans on Google Play."
+  },
+  {
+    "slug": "garena-international",
+    "name": "Garena International",
+    "country": "Global",
+    "website": "https://play.google.com/store/apps/details?id=com.dts.freefiremax",
+    "bio": "Official publisher of Free Fire MAX on Google Play."
+  },
+  {
+    "slug": "niantic-inc",
+    "name": "Niantic, Inc.",
+    "country": "Global",
+    "website": "https://play.google.com/store/apps/details?id=com.nianticlabs.pokemongo",
+    "bio": "Official publisher of Pokemon GO on Google Play."
+  },
+  {
+    "slug": "king",
+    "name": "King",
+    "country": "Global",
+    "website": "https://play.google.com/store/apps/details?id=com.king.candycrushsaga",
+    "bio": "Official publisher of Candy Crush Saga on Google Play."
+  },
+  {
+    "slug": "gameloft-se",
+    "name": "Gameloft SE",
+    "country": "Global",
+    "website": "https://play.google.com/store/apps/details?id=com.gameloft.android.ANMP.GloftA9HM",
+    "bio": "Official publisher of Asphalt Legends Unite on Google Play."
+  },
+  {
+    "slug": "whatsapp-llc",
+    "name": "WhatsApp LLC",
+    "country": "Global",
+    "website": "https://play.google.com/store/apps/details?id=com.whatsapp",
+    "bio": "Official publisher of WhatsApp Messenger on Google Play."
+  },
+  {
+    "slug": "telegram-fz-llc",
+    "name": "Telegram FZ-LLC",
+    "country": "Global",
+    "website": "https://play.google.com/store/apps/details?id=org.telegram.messenger",
+    "bio": "Official publisher of Telegram on Google Play."
+  },
+  {
+    "slug": "instagram",
+    "name": "Instagram",
+    "country": "Global",
+    "website": "https://play.google.com/store/apps/details?id=com.instagram.android",
+    "bio": "Official publisher of Instagram on Google Play."
+  },
+  {
+    "slug": "spotify-ab",
+    "name": "Spotify AB",
+    "country": "Global",
+    "website": "https://play.google.com/store/apps/details?id=com.spotify.music",
+    "bio": "Official publisher of Spotify: Music and Podcasts on Google Play."
+  },
+  {
+    "slug": "discord-inc",
+    "name": "Discord Inc.",
+    "country": "Global",
+    "website": "https://play.google.com/store/apps/details?id=com.discord",
+    "bio": "Official publisher of Discord on Google Play."
+  },
+  {
+    "slug": "google-llc",
+    "name": "Google LLC",
+    "country": "Global",
+    "website": "https://play.google.com/store/apps/details?id=com.android.chrome",
+    "bio": "Official publisher of Google Chrome on Google Play."
+  },
+  {
+    "slug": "bytedance-pte-ltd",
+    "name": "Bytedance Pte. Ltd.",
+    "country": "Global",
+    "website": "https://play.google.com/store/apps/details?id=com.lemon.lvoverseas",
+    "bio": "Official publisher of CapCut - Video Editor on Google Play."
+  },
+  {
+    "slug": "adobe",
+    "name": "Adobe",
+    "country": "Global",
+    "website": "https://play.google.com/store/apps/details?id=com.adobe.lrmobile",
+    "bio": "Official publisher of Adobe Lightroom Photo Editor on Google Play."
+  }
 ];

@@ -11,9 +11,9 @@ import { buildPageMetadata } from '@/lib/seo/metadata';
 import { buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/schema';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'MOD Games & Unlocked Apps APK Hub',
+  title: 'Open-Source Direct APKs & Free Releases Hub',
   description:
-    'Browse the latest verified MOD games and unlocked Android apps. Unlimited coins, ad-free builds, pro unlocks, transparent SHA-256 hashes, and offline options.',
+    'Browse 50+ verified open-source Android apps and games with direct official F-Droid APK downloads, previous versions, and zero adware.',
   path: '/mods',
 });
 
@@ -30,43 +30,43 @@ export default async function ModsPage({
 
   const result = await getApps({
     kind,
-    isMod: true,
+    sourceType: 'opensource-apk',
     isOffline: sp.offline === '1' ? true : undefined,
     sort,
     page,
-    limit: 15,
+    limit: 20,
   });
 
   const breadcrumbs = [
     { name: 'Home', path: '/' },
-    { name: 'MOD Hub', path: '/mods' },
+    { name: 'Direct APKs', path: '/mods' },
   ];
 
   return (
     <div className="container page-stack" style={{ gap: 20 }}>
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
-      <JsonLd data={buildItemListJsonLd('MOD Games and Unlocked Apps', result.items)} />
+      <JsonLd data={buildItemListJsonLd('Verified Open-Source Android APKs', result.items)} />
 
       <Breadcrumbs items={breadcrumbs} />
 
       <header className="catalog-header">
         <div className="catalog-meta-row">
-          <h1>MOD Games &amp; Unlocked Apps</h1>
-          <span className="badge badge-mod">Curated MODs</span>
+          <h1>Open-Source Direct APKs</h1>
+          <span className="badge badge-accent">{result.total} verified</span>
         </div>
         <p>
-          Explore every modified release in our catalog with clearly listed changes, offline
-          support flags, and verified integrity checksums.
+          Safe, freely licensed Android games and apps served directly from official upstream
+          repositories with archived previous versions.
         </p>
         <div style={{ display: 'flex', gap: 8, marginTop: 4, flexWrap: 'wrap' }}>
           <Link href="/mods" className={`btn ${!kind ? 'btn-primary' : 'btn-secondary'}`}>
-            All MODs
+            All Direct APKs
           </Link>
           <Link href="/mods?type=games" className={`btn ${kind === 'game' ? 'btn-primary' : 'btn-secondary'}`}>
-            MOD Games
+            Games &amp; Emulators
           </Link>
           <Link href="/mods?type=apps" className={`btn ${kind === 'app' ? 'btn-primary' : 'btn-secondary'}`}>
-            MOD Apps
+            Apps &amp; Tools
           </Link>
         </div>
       </header>

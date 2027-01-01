@@ -19,35 +19,35 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default async function HomePage() {
-  const [latestGames, latestApps, posts, catRace, catAction, catSim, catTools, catVideo, catFiles] =
+  const [latestGames, latestApps, posts, catArcade, catStrategy, catAdventure, catTools, catVideo, catInternet] =
     await Promise.all([
-      getApps({ kind: 'game', sort: 'updated', limit: 10 }),
-      getApps({ kind: 'app', sort: 'updated', limit: 10 }),
+      getApps({ kind: 'game', sort: 'popular', limit: 10 }),
+      getApps({ kind: 'app', sort: 'popular', limit: 10 }),
       getPosts(undefined, 3),
-      getCategoryBySlug('race', 'game'),
-      getCategoryBySlug('action', 'game'),
-      getCategoryBySlug('simulations', 'game'),
+      getCategoryBySlug('arcade', 'game'),
+      getCategoryBySlug('strategy', 'game'),
+      getCategoryBySlug('adventure', 'game'),
       getCategoryBySlug('tools', 'app'),
       getCategoryBySlug('music-video', 'app'),
-      getCategoryBySlug('file-managers', 'app'),
+      getCategoryBySlug('internet', 'app'),
     ]);
 
-  const [raceApps, actionApps, simApps, toolApps, videoApps, fileApps] = await Promise.all([
-    getApps({ kind: 'game', categorySlug: 'race', limit: 3 }),
-    getApps({ kind: 'game', categorySlug: 'action', limit: 3 }),
-    getApps({ kind: 'game', categorySlug: 'simulations', limit: 3 }),
-    getApps({ kind: 'app', categorySlug: 'tools', limit: 3 }),
-    getApps({ kind: 'app', categorySlug: 'music-video', limit: 3 }),
-    getApps({ kind: 'app', categorySlug: 'file-managers', limit: 3 }),
+  const [arcadeApps, strategyApps, adventureApps, toolApps, videoApps, internetApps] = await Promise.all([
+    getApps({ kind: 'game', categorySlug: 'arcade', sort: 'popular', limit: 3 }),
+    getApps({ kind: 'game', categorySlug: 'strategy', sort: 'popular', limit: 3 }),
+    getApps({ kind: 'game', categorySlug: 'adventure', sort: 'popular', limit: 3 }),
+    getApps({ kind: 'app', categorySlug: 'tools', sort: 'popular', limit: 3 }),
+    getApps({ kind: 'app', categorySlug: 'music-video', sort: 'popular', limit: 3 }),
+    getApps({ kind: 'app', categorySlug: 'internet', sort: 'popular', limit: 3 }),
   ]);
 
   const showcaseBuckets = [
-    ...(catAction ? [{ category: catAction, apps: actionApps.items }] : []),
-    ...(catRace ? [{ category: catRace, apps: raceApps.items }] : []),
-    ...(catSim ? [{ category: catSim, apps: simApps.items }] : []),
+    ...(catArcade ? [{ category: catArcade, apps: arcadeApps.items }] : []),
+    ...(catStrategy ? [{ category: catStrategy, apps: strategyApps.items }] : []),
+    ...(catAdventure ? [{ category: catAdventure, apps: adventureApps.items }] : []),
     ...(catTools ? [{ category: catTools, apps: toolApps.items }] : []),
     ...(catVideo ? [{ category: catVideo, apps: videoApps.items }] : []),
-    ...(catFiles ? [{ category: catFiles, apps: fileApps.items }] : []),
+    ...(catInternet ? [{ category: catInternet, apps: internetApps.items }] : []),
   ].filter((b) => b.apps.length > 0);
 
   return (

@@ -11,62 +11,77 @@ export interface CuratedCollection {
 
 export const CURATED_COLLECTIONS: CuratedCollection[] = [
   {
+    slug: 'open-source-direct-apks',
+    title: 'Open-Source Direct APKs',
+    seoTitle: 'Verified Open-Source Android APKs (Direct F-Droid Downloads)',
+    description:
+      '50+ real, freely licensed open-source Android apps and games with direct official APK downloads and archived previous versions.',
+    badge: 'Direct APK',
+    filter: (e) => e.sourceType === 'opensource-apk',
+  },
+  {
+    slug: 'official-play-store-favorites',
+    title: 'Most Popular Android Apps & Games',
+    seoTitle: 'Top Popular Android Apps & Games (Official Store Links)',
+    description:
+      'Massive mainstream favorites — Minecraft, Roblox, WhatsApp, Telegram, Spotify, Clash of Clans, and more — linked directly to Google Play.',
+    badge: 'Official',
+    filter: (e) => e.sourceType === 'official-store',
+  },
+  {
     slug: 'best-offline-games',
     title: 'Best Offline Android Games',
     seoTitle: 'Best Offline Android Games APK (No Wi-Fi Required)',
     description:
-      'Top-rated racing, samurai action, farming, strategy, and puzzle games that play smoothly without an internet connection.',
+      'Top emulators, strategy classics, roguelikes, racing games, and puzzle hits that run completely offline.',
     badge: 'Offline',
     filter: (e) => e.kind === 'game' && e.isOffline,
   },
   {
-    slug: 'best-mod-games',
-    title: 'Top MOD Games Collection',
-    seoTitle: 'Best MOD Games APK — Unlimited Money & Ad-Free Builds',
+    slug: 'emulators-and-retro-gaming',
+    title: 'Best Android Emulators & Retro Classics',
+    seoTitle: 'Best Android Emulators APK — PPSSPP, Dolphin & RetroArch',
     description:
-      'Most popular verified MOD games featuring unlimited currency, unlocked content, and ad-free progression.',
-    badge: 'MOD Hub',
-    filter: (e) => e.kind === 'game' && e.isMod,
+      'Open-source console emulators and classic engines for PSP, GameCube, Wii, and retro gaming on Android.',
+    badge: 'Emulators',
+    filter: (e) =>
+      e.slug === 'ppsspp-psp-emulator' ||
+      e.slug === 'dolphin-emulator' ||
+      e.slug === 'retroarch' ||
+      e.slug === 'openttd' ||
+      e.slug === 'mindustry' ||
+      e.slug === 'shattered-pixel-dungeon',
   },
   {
     slug: 'lightweight-apps-under-50mb',
     title: 'Lightweight Apps Under 50 MB',
     seoTitle: 'Lightweight Android Apps APK Under 50 MB',
     description:
-      'Fast, battery-friendly VPNs, file managers, launchers, notes, weather widgets, and audio tools that barely touch storage.',
+      'Fast, battery-light browsers, password managers, authenticators, file explorers, and media apps under 50 MB.',
     badge: '< 50 MB',
-    filter: (e) => e.kind === 'app' && e.latestVersion.sizeBytes < 50 * 1024 * 1024,
-  },
-  {
-    slug: 'pro-video-photo-editors',
-    title: 'Pro Video & Photo Editors',
-    seoTitle: 'Best Video & Photo Editor APKs for Android (4K & RAW)',
-    description:
-      'Studio-grade timeline editors, RAW DNG color graders, and audio tools tailored for mobile creators.',
-    badge: 'Creators',
-    filter: (e) =>
-      e.kind === 'app' && (e.categorySlug === 'music-video' || e.categorySlug === 'photography'),
-  },
-  {
-    slug: 'essential-privacy-file-tools',
-    title: 'Essential Privacy & XAPK Tools',
-    seoTitle: 'Best Android Privacy, VPN & XAPK Installer APKs',
-    description:
-      'Core power-user utilities for encrypted browsing, SHA-256 verification, archive extraction, and XAPK/OBB installs.',
-    badge: 'Utilities',
     filter: (e) =>
       e.kind === 'app' &&
-      (e.categorySlug === 'tools' ||
-        e.categorySlug === 'file-managers' ||
-        e.categorySlug === 'office'),
+      e.latestVersion.sizeBytes > 0 &&
+      e.latestVersion.sizeBytes < 50 * 1024 * 1024,
+  },
+  {
+    slug: 'essential-privacy-tools',
+    title: 'Essential Privacy & Security Apps',
+    seoTitle: 'Best Android Privacy, VPN & Password Manager APKs',
+    description:
+      'Mullvad VPN, DuckDuckGo, Fennec, Aegis 2FA, KeePassDX, LocalSend, and Organic Maps — ad-free and privacy-first.',
+    badge: 'Privacy',
+    filter: (e) =>
+      e.kind === 'app' &&
+      (e.tags.includes('privacy') || e.tags.includes('security') || e.tags.includes('vpn')),
   },
   {
     slug: 'top-rated-releases',
     title: 'Highest Rated on APK-X',
-    seoTitle: 'Top Rated Android Games & Apps APK (4.5+ Stars)',
+    seoTitle: 'Top Rated Android Games & Apps APK (4.6+ Stars)',
     description:
-      'Community favorites scoring 4.5 stars and higher across both Android games and essential everyday apps.',
-    badge: '4.5+ Stars',
-    filter: (e) => e.rating.value >= 4.5,
+      'Community favorites scoring 4.6 stars and higher across both open-source APKs and official store releases.',
+    badge: '4.6+ Stars',
+    filter: (e) => e.rating.value >= 4.6,
   },
 ];

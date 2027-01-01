@@ -55,8 +55,10 @@ export function AppCard({ app, variant = 'default', priority = false }: AppCardP
         </div>
         {app.isMod ? (
           <span className="badge badge-mod">MOD</span>
-        ) : (
+        ) : app.sourceType === 'opensource-apk' ? (
           <span className="badge badge-accent">APK</span>
+        ) : (
+          <span className="badge badge-verified">Official</span>
         )}
       </div>
 

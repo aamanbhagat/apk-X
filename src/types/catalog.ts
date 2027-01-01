@@ -1,5 +1,7 @@
 export type AppKind = 'game' | 'app';
 
+export type SourceType = 'opensource-apk' | 'official-store';
+
 export interface MirrorLink {
   id: string;
   label: string;
@@ -7,6 +9,7 @@ export interface MirrorLink {
   speed: 'fast' | 'standard';
   url: string;
   note?: string;
+  kind?: 'direct-apk' | 'google-drive' | 'official-store' | 'source';
 }
 
 export interface AppVersion {
@@ -16,11 +19,12 @@ export interface AppVersion {
   sizeBytes: number;
   minAndroid: string;
   architecture: 'universal' | 'arm64-v8a' | 'armeabi-v7a';
-  format: 'APK' | 'XAPK' | 'APKS';
+  format: 'APK' | 'XAPK' | 'APKS' | 'PLAY';
   hasObb: boolean;
   releasedAt: string;
   changelog: string;
-  sha256: string;
+  sha256?: string;
+  driveMirrorUrl?: string;
   mirrorUrls: MirrorLink[];
 }
 
@@ -36,10 +40,18 @@ export interface AppFaq {
   answer: string;
 }
 
+export interface AppSeoMeta {
+  title: string;
+  description: string;
+  keywords: string[];
+  highlights?: string[];
+}
+
 export interface AppEntry {
   id: string;
   slug: string;
   kind: AppKind;
+  sourceType: SourceType;
   title: string;
   packageName: string;
   tagline: string;
@@ -47,6 +59,11 @@ export interface AppEntry {
   descriptionParagraphs: string[];
   categorySlug: string;
   developerSlug: string;
+  license: string;
+  websiteUrl?: string;
+  sourceCodeUrl?: string;
+  officialStoreUrl?: string;
+  fdroidUrl?: string;
   isMod: boolean;
   modFeatures?: string[];
   modLabel?: string;
@@ -64,10 +81,12 @@ export interface AppEntry {
   priceLabel: string;
   permissions: string[];
   tags: string[];
+  seo: AppSeoMeta;
   latestVersion: AppVersion;
   previousVersions: AppVersion[];
   securityScan: {
     status: 'verified';
+    sourceLabel: string;
     engineCount: number;
     detections: number;
     scannedAt: string;
@@ -85,7 +104,7 @@ export interface Category {
   description: string;
   seoTitle: string;
   iconName: string;
-  baseCatalogCount: number; // Represents broader library depth for display
+  baseCatalogCount: number;
 }
 
 export interface CategoryWithCount extends Category {
@@ -124,7 +143,7 @@ export interface EditorialPost {
   readTimeMinutes: number;
   tags: string[];
   sections: EditorialSection[];
-  steps?: { name: string; text: string }[]; // Used for HowTo JSON-LD on guides
+  steps?: { name: string; text: string }[];
 }
 
 export interface AppQueryParams {
@@ -134,6 +153,7 @@ export interface AppQueryParams {
   isMod?: boolean;
   isOffline?: boolean;
   isFeatured?: boolean;
+  sourceType?: SourceType;
   q?: string;
   sort?: 'updated' | 'rating' | 'popular' | 'new';
   page?: number;

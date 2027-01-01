@@ -129,7 +129,7 @@ export function AdminCmsClient() {
       return;
     }
 
-    const rawIcon = String(fd.get('iconUrl') ?? '').trim() || '/images/icons/drift-horizon.jpg';
+    const rawIcon = String(fd.get('iconUrl') ?? '').trim() || '/images/apps/vlc-for-android.png';
     if (
       rawIcon.includes('..') ||
       rawIcon.length > 240 ||
@@ -315,11 +315,11 @@ export function AdminCmsClient() {
             <div className={styles.grid2}>
               <label className={styles.field}>
                 <span className={styles.label}>Title</span>
-                <input name="title" required maxLength={100} className={styles.input} placeholder="Drift Horizon Online" />
+                <input name="title" required maxLength={100} className={styles.input} placeholder="VLC for Android" />
               </label>
               <label className={styles.field}>
                 <span className={styles.label}>URL Slug</span>
-                <input name="slug" required maxLength={80} className={styles.input} placeholder="drift-horizon-online" />
+                <input name="slug" required maxLength={80} className={styles.input} placeholder="vlc-for-android" />
               </label>
               <label className={styles.field}>
                 <span className={styles.label}>Type</span>
@@ -361,7 +361,7 @@ export function AdminCmsClient() {
               </label>
               <label className={styles.field}>
                 <span className={styles.label}>Icon Path</span>
-                <input name="iconUrl" defaultValue="/images/icons/drift-horizon.jpg" maxLength={240} className={styles.input} />
+                <input name="iconUrl" defaultValue="/images/apps/vlc-for-android.png" maxLength={240} className={styles.input} />
               </label>
             </div>
 

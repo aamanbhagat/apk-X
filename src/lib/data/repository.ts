@@ -65,6 +65,7 @@ export async function getApps(params: AppQueryParams = {}): Promise<PaginatedRes
     isMod,
     isOffline,
     isFeatured,
+    sourceType,
     q,
     sort = 'updated',
     page = 1,
@@ -76,6 +77,7 @@ export async function getApps(params: AppQueryParams = {}): Promise<PaginatedRes
   if (kind) filtered = filtered.filter((item) => item.kind === kind);
   if (categorySlug) filtered = filtered.filter((item) => item.categorySlug === categorySlug);
   if (developerSlug) filtered = filtered.filter((item) => item.developerSlug === developerSlug);
+  if (sourceType) filtered = filtered.filter((item) => item.sourceType === sourceType);
   if (typeof isMod === 'boolean') filtered = filtered.filter((item) => item.isMod === isMod);
   if (typeof isOffline === 'boolean') filtered = filtered.filter((item) => item.isOffline === isOffline);
   if (typeof isFeatured === 'boolean') filtered = filtered.filter((item) => item.isFeatured === isFeatured);
@@ -90,7 +92,7 @@ export async function getApps(params: AppQueryParams = {}): Promise<PaginatedRes
     filtered = sortEntries(filtered, sort);
   }
 
-  const safeLimit = Math.max(1, Math.min(limit, 48));
+  const safeLimit = Math.max(1, Math.min(limit, 200));
   const total = filtered.length;
   const totalPages = Math.max(1, Math.ceil(total / safeLimit));
   const safePage = Math.max(1, Math.min(page, totalPages));

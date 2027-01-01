@@ -1,4 +1,4 @@
-import { ArrowRight, Download, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Download, ExternalLink, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
 import { formatDate } from '@/lib/utils/format';
 import type { AppEntry } from '@/types/catalog';
@@ -12,6 +12,7 @@ interface SpecsSidebarProps {
 
 export function SpecsSidebar({ app, categoryName, developerName }: SpecsSidebarProps) {
   const { latestVersion: v, securityScan } = app;
+  const isOfficialStore = app.sourceType === 'official-store';
 
   return (
     <aside className={styles.sidebar} aria-label="Package specifications and download">
@@ -21,15 +22,13 @@ export function SpecsSidebar({ app, categoryName, developerName }: SpecsSidebarP
           href={`/download/${app.slug}`}
           className={`btn btn-primary btn-lg ${styles.ctaBtn}`}
         >
-          <Download size={18} />
-          Download ({v.sizeLabel})
+          {isOfficialStore ? <ExternalLink size={18} /> : <Download size={18} />}
+          {isOfficialStore ? 'Get on Play Store' : `Download (${v.sizeLabel})`}
         </Link>
 
         <div className={styles.safety}>
           <ShieldCheck size={18} style={{ flexShrink: 0 }} />
-          <span>
-            Verified clean · {securityScan.detections}/{securityScan.engineCount} detections
-          </span>
+          <span>{securityScan.sourceLabel}</span>
         </div>
 
         <h2 className={styles.specHeading}>Technical Details</h2>
@@ -39,8 +38,22 @@ export function SpecsSidebar({ app, categoryName, developerName }: SpecsSidebarP
             <dd className={`${styles.specVal} mono`}>v{v.version}</dd>
           </div>
           <div className={styles.specRow}>
-            <dt className={styles.specKey}>Format</dt>
-            <dd className={`${styles.specVal} mono`}>{v.format}{v.hasObb ? ' + OBB' : ''}</dd>
+            <dt className={styles.specKey}>Package</dt>
+            <dd className={`${styles.specVal} mono`} style={{ fontSize: '0.76rem' }}>
+              {app.packageName}
+            </dd>
+          </div>
+          <div className={styles.specRow}>
+            <dt className={styles.specKey}>Source</dt>
+            <dd className={styles.specVal}>
+              {isOfficialStore ? 'Google Play' : 'F-Droid Official'}
+            </dd>
+          </div>
+          <div className={styles.specRow}>
+            <dt className={styles.specKey}>License</dt>
+            <dd className={styles.specVal} style={{ fontSize: '0.8rem' }}>
+              {app.license}
+            </dd>
           </div>
           <div className={styles.specRow}>
             <dt className={styles.specKey}>Size</dt>
@@ -82,18 +95,26 @@ export function SpecsSidebar({ app, categoryName, developerName }: SpecsSidebarP
             <dd className={styles.specVal}>{app.installsLabel}</dd>
           </div>
           <div className={styles.specRow}>
-            <dt className={styles.specKey}>Age Rating</dt>
-            <dd className={styles.specVal}>{app.ageRating}</dd>
-          </div>
-          <div className={styles.specRow}>
             <dt className={styles.specKey}>Price</dt>
             <dd className={styles.specVal}>{app.priceLabel}</dd>
           </div>
         </dl>
       </div>
 
+      {app.sourceCodeUrl && (
+        <a
+          href={app.sourceCodeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.helpLink}
+        >
+          <span>View Source Code</span>
+          <ExternalLink size={15} />
+        </a>
+      )}
+
       <Link href="/guides/how-to-install-apk-xapk-obb" className={styles.helpLink}>
-        <span>How to install APK / XAPK</span>
+        <span>How to install APK files</span>
         <ArrowRight size={15} />
       </Link>
     </aside>

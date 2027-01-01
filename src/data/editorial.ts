@@ -19,7 +19,7 @@ export const EDITORIAL_POSTS: EditorialPost[] = [
     steps: [
       {
         name: 'Verify file size and SHA-256 checksum',
-        text: 'Confirm the downloaded file size matches the catalog spec sheet and optionally verify the SHA-256 checksum using a file manager like Nova Files.',
+        text: 'Confirm the downloaded file size matches the catalog spec sheet and optionally verify the SHA-256 checksum using a file manager like Fossify File Manager.',
       },
       {
         name: 'Enable Install Unknown Apps for your browser or file manager',
@@ -27,7 +27,7 @@ export const EDITORIAL_POSTS: EditorialPost[] = [
       },
       {
         name: 'Install standard APK or unpack XAPK/OBB',
-        text: 'For .apk files, tap the file and choose Install. For .xapk or .apks bundles, open them with an XAPK-capable installer such as Nova Files so split APKs and Android/obb folders copy automatically.',
+        text: 'For .apk files, tap the file and choose Install. For .xapk or .apks bundles, open them with an XAPK-capable installer such as Fossify File Manager so split APKs and Android/obb folders copy automatically.',
       },
       {
         name: 'Launch and verify offline data',
@@ -127,7 +127,7 @@ export const EDITORIAL_POSTS: EditorialPost[] = [
       {
         heading: 'Why Offline Games Still Matter',
         paragraphs: [
-          'Reliable offline play saves mobile data, eliminates ping spikes on trains, and guarantees a game stays playable years from now. Picks like Drift Horizon Online, Shadow Ronin: Blades of Dusk, Harvest Valley, and Iron Bastion deliver full campaigns with zero mandatory internet checks.',
+          'Reliable offline play saves mobile data, eliminates ping spikes on trains, and guarantees a game stays playable years from now. Picks like SuperTuxKart, Shattered Pixel Dungeon, OpenTTD, and Mindustry deliver full campaigns with zero mandatory internet checks.',
         ],
       },
     ],
@@ -143,7 +143,7 @@ export const GLOBAL_FAQS: AppFaq[] = [
   {
     question: 'How do I verify that a downloaded file has not been tampered with?',
     answer:
-      'Every download page displays the exact SHA-256 checksum and file size. Copy the hash and compare it with your file manager (such as Nova Files) or any checksum checker before installing.',
+      'Every download page displays the exact SHA-256 checksum and file size. Copy the hash and compare it with your file manager (such as Fossify File Manager) or any checksum checker before installing.',
   },
   {
     question: 'How do I update a game or app without losing my saved progress?',
@@ -153,7 +153,7 @@ export const GLOBAL_FAQS: AppFaq[] = [
   {
     question: 'How do I install a game that includes OBB data or uses XAPK format?',
     answer:
-      'Use an XAPK-capable installer like Nova Files to unpack split APKs and place the OBB directory inside Android/obb automatically. See our complete step-by-step guide under Guides.',
+      'Use an XAPK-capable installer like Fossify File Manager to unpack split APKs and place the OBB directory inside Android/obb automatically. See our complete step-by-step guide under Guides.',
   },
   {
     question: 'Why might cloud sign-in (Google / Facebook) fail on modified apps?',

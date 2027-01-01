@@ -19,7 +19,7 @@ const NAV_ITEMS = [
     icon: LayoutGrid,
     match: (p: string) => p.startsWith('/apps') || p.startsWith('/app/'),
   },
-  { href: '/mods', label: 'MODs', icon: Flame, match: (p: string) => p.startsWith('/mods') },
+  { href: '/mods', label: 'APKs', icon: Flame, match: (p: string) => p.startsWith('/mods') },
   {
     href: '/updates',
     label: 'Updates',

@@ -1,25 +1,51 @@
 'use client';
 
-import { Check, Copy, Download, ShieldCheck, Zap } from 'lucide-react';
-import { useState } from 'react';
-import type { AppVersion } from '@/types/catalog';
+import { Check, Copy, Download, ExternalLink, ShieldCheck, Zap } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import type { AppVersion, MirrorLink } from '@/types/catalog';
 import styles from './DownloadMirrorBox.module.css';
 
 interface DownloadMirrorBoxProps {
   title: string;
   packageName: string;
   version: AppVersion;
+  verificationUrl?: string;
 }
 
-export function DownloadMirrorBox({ title, packageName, version }: DownloadMirrorBoxProps) {
-  const [selectedMirrorId, setSelectedMirrorId] = useState(version.mirrorUrls[0]?.id ?? '');
-  const [copied, setCopied] = useState(false);
-  const [installTab, setInstallTab] = useState<'apk' | 'xapk'>(version.hasObb || version.format !== 'APK' ? 'xapk' : 'apk');
-  const [startedMsg, setStartedMsg] = useState<string | null>(null);
+export function DownloadMirrorBox({
+  title,
+  packageName,
+  version,
+  verificationUrl,
+}: DownloadMirrorBoxProps) {
+  const allMirrors: MirrorLink[] = useMemo(() => {
+    const list = [...version.mirrorUrls];
+    if (version.driveMirrorUrl) {
+      list.splice(1, 0, {
+        id: `gdrive-${version.versionCode}`,
+        label: 'Google Drive Mirror (Public Link)',
+        region: 'Google Drive Backup',
+        speed: 'fast',
+        url: version.driveMirrorUrl,
+        note: 'Verified open-source backup mirror',
+        kind: 'google-drive',
+      });
+    }
+    return list;
+  }, [version]);
 
-  const activeMirror = version.mirrorUrls.find((m) => m.id === selectedMirrorId) ?? version.mirrorUrls[0];
+  const [selectedMirrorId, setSelectedMirrorId] = useState(allMirrors[0]?.id ?? '');
+  const [copied, setCopied] = useState(false);
+  const [installTab, setInstallTab] = useState<'apk' | 'xapk'>(
+    version.hasObb || version.format === 'XAPK' || version.format === 'APKS' ? 'xapk' : 'apk'
+  );
+
+  const activeMirror = allMirrors.find((m) => m.id === selectedMirrorId) ?? allMirrors[0];
+  const isOfficialStore = version.format === 'PLAY' || activeMirror?.kind === 'official-store';
+  const isExternalLink = Boolean(activeMirror?.url && /^https?:\/\//.test(activeMirror.url));
 
   const handleCopyHash = async () => {
+    if (!version.sha256) return;
     try {
       await navigator.clipboard.writeText(version.sha256);
       setCopied(true);
@@ -29,27 +55,32 @@ export function DownloadMirrorBox({ title, packageName, version }: DownloadMirro
     }
   };
 
-  const handleDemoDownload = () => {
-    setStartedMsg(
-      `Demo catalog mode: "${title} v${version.version}.${version.format.toLowerCase()}" selected via ${activeMirror?.label ?? 'Primary Mirror'}. No executable binary is hosted in this showcase repo.`
-    );
-  };
+  const buttonLabel = isOfficialStore
+    ? 'Open Official Google Play Store'
+    : activeMirror?.kind === 'google-drive'
+    ? `Download via Google Drive (${version.sizeLabel})`
+    : activeMirror?.kind === 'source'
+    ? 'Open Official Source & Release Page'
+    : `Download ${version.format} (${version.sizeLabel})`;
 
   return (
     <div className={styles.card}>
       <div className={styles.notice}>
         <ShieldCheck size={18} style={{ flexShrink: 0, marginTop: 2 }} />
         <span>
-          <strong>Package verified:</strong> <span className="mono">{packageName}</span> ·{' '}
-          {version.format} · <span className="mono">{version.architecture}</span> · Android{' '}
-          {version.minAndroid}+ required.
+          <strong>Verified release:</strong> <span className="mono">{packageName}</span> ·{' '}
+          {version.format === 'PLAY' ? 'Google Play' : version.format} ·{' '}
+          <span className="mono">{version.architecture}</span> · Android {version.minAndroid}+
+          required.
         </span>
       </div>
 
       <div>
-        <h2 style={{ fontSize: '1.05rem', marginBottom: 10 }}>Select Download Mirror</h2>
+        <h2 style={{ fontSize: '1.05rem', marginBottom: 10 }}>
+          {isOfficialStore ? 'Official Download Source' : 'Select Download Mirror'}
+        </h2>
         <div className={styles.mirrorList} role="radiogroup" aria-label="Download mirrors">
-          {version.mirrorUrls.map((mirror) => {
+          {allMirrors.map((mirror) => {
             const active = mirror.id === activeMirror?.id;
             return (
               <button
@@ -69,7 +100,13 @@ export function DownloadMirrorBox({ title, packageName, version }: DownloadMirro
                 </div>
                 <span className={mirror.speed === 'fast' ? 'badge badge-accent' : 'badge badge-neutral'}>
                   {mirror.speed === 'fast' && <Zap size={11} />}
-                  {mirror.speed === 'fast' ? 'Fast' : 'Standard'}
+                  {mirror.kind === 'google-drive'
+                    ? 'Drive'
+                    : mirror.kind === 'official-store'
+                    ? 'Official'
+                    : mirror.speed === 'fast'
+                    ? 'Direct'
+                    : 'Upstream'}
                 </span>
               </button>
             );
@@ -78,81 +115,105 @@ export function DownloadMirrorBox({ title, packageName, version }: DownloadMirro
       </div>
 
       <div className={styles.downloadRow}>
-        <button
-          id="download-start-btn"
-          type="button"
-          onClick={handleDemoDownload}
-          className="btn btn-primary btn-lg"
-        >
-          <Download size={18} />
-          Download {version.format} ({version.sizeLabel})
-        </button>
+        {isExternalLink && activeMirror ? (
+          <a
+            id="download-start-btn"
+            href={activeMirror.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-primary btn-lg"
+          >
+            {isOfficialStore || activeMirror.kind === 'source' ? (
+              <ExternalLink size={18} />
+            ) : (
+              <Download size={18} />
+            )}
+            {buttonLabel}
+          </a>
+        ) : (
+          <span className="badge badge-neutral">Link unavailable</span>
+        )}
         <span style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
-          Direct link · No signup · No root ·{' '}
+          {isOfficialStore ? 'Official signature · Play Protect' : 'Direct link · No signup · No root'} ·{' '}
           <a href="/feedback" style={{ color: 'var(--accent-text)', textDecoration: 'underline' }}>
             Report broken link
           </a>
         </span>
       </div>
 
-      {startedMsg && (
-        <div className={styles.toast} role="status">
-          {startedMsg}
+      {version.sha256 ? (
+        <div className={styles.hashBox}>
+          <div className={styles.hashLabel}>
+            <span>SHA-256 Checksum</span>
+            <button
+              type="button"
+              onClick={handleCopyHash}
+              className="btn btn-ghost"
+              style={{ padding: '4px 10px', fontSize: '0.76rem' }}
+            >
+              {copied ? <Check size={14} /> : <Copy size={14} />}
+              {copied ? 'Copied' : 'Copy hash'}
+            </button>
+          </div>
+          <div className={styles.hashValue}>{version.sha256}</div>
+        </div>
+      ) : verificationUrl ? (
+        <div className={styles.hashBox}>
+          <div className={styles.hashLabel}>
+            <span>Signature &amp; Source Verification</span>
+            <a
+              href={verificationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: 'var(--accent-text)', fontWeight: 600 }}
+            >
+              Verify upstream →
+            </a>
+          </div>
+          <div style={{ fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
+            {title} is served directly from its official upstream publisher without repackaging or
+            modification.
+          </div>
+        </div>
+      ) : null}
+
+      {!isOfficialStore && (
+        <div>
+          <div className={styles.tabs} role="tablist" aria-label="Installation format instructions">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={installTab === 'apk'}
+              onClick={() => setInstallTab('apk')}
+              className={`${styles.tabBtn} ${installTab === 'apk' ? styles.tabActive : ''}`}
+            >
+              Standard APK
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={installTab === 'xapk'}
+              onClick={() => setInstallTab('xapk')}
+              className={`${styles.tabBtn} ${installTab === 'xapk' ? styles.tabActive : ''}`}
+            >
+              Previous Version / Updates
+            </button>
+          </div>
+
+          {installTab === 'apk' ? (
+            <ol className={styles.tabBody} style={{ marginTop: 12 }}>
+              <li>Tap the downloaded <code className="mono">.apk</code> file from your browser notification or Downloads folder.</li>
+              <li>If prompted, allow <strong>Install unknown apps</strong> for your browser or file manager.</li>
+              <li>Tap <strong>Install</strong> (or <strong>Update</strong> to preserve existing app data).</li>
+            </ol>
+          ) : (
+            <ol className={styles.tabBody} style={{ marginTop: 12 }}>
+              <li>To update safely, install the newer APK directly over your existing version without uninstalling first.</li>
+              <li>To downgrade to an older version, back up your app data first and uninstall the newer build before installing the archived APK.</li>
+            </ol>
+          )}
         </div>
       )}
-
-      <div className={styles.hashBox}>
-        <div className={styles.hashLabel}>
-          <span>SHA-256 Checksum</span>
-          <button
-            type="button"
-            onClick={handleCopyHash}
-            className="btn btn-ghost"
-            style={{ padding: '4px 10px', fontSize: '0.76rem' }}
-          >
-            {copied ? <Check size={14} /> : <Copy size={14} />}
-            {copied ? 'Copied' : 'Copy hash'}
-          </button>
-        </div>
-        <div className={styles.hashValue}>{version.sha256}</div>
-      </div>
-
-      <div>
-        <div className={styles.tabs} role="tablist" aria-label="Installation format instructions">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={installTab === 'apk'}
-            onClick={() => setInstallTab('apk')}
-            className={`${styles.tabBtn} ${installTab === 'apk' ? styles.tabActive : ''}`}
-          >
-            Standard APK
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={installTab === 'xapk'}
-            onClick={() => setInstallTab('xapk')}
-            className={`${styles.tabBtn} ${installTab === 'xapk' ? styles.tabActive : ''}`}
-          >
-            XAPK / APKS / OBB
-          </button>
-        </div>
-
-        {installTab === 'apk' ? (
-          <ol className={styles.tabBody} style={{ marginTop: 12 }}>
-            <li>Tap the downloaded <code className="mono">.apk</code> file from your browser notification or Downloads folder.</li>
-            <li>If prompted, allow <strong>Install unknown apps</strong> for your browser or file manager.</li>
-            <li>Tap <strong>Install</strong> (or <strong>Update</strong> to keep existing progress safely).</li>
-          </ol>
-        ) : (
-          <ol className={styles.tabBody} style={{ marginTop: 12 }}>
-            <li>Open the downloaded <code className="mono">.xapk</code> or <code className="mono">.apks</code> bundle using an installer such as Nova Files.</li>
-            <li>Grant package installation permission when Android asks.</li>
-            <li>The installer automatically merges split APKs and extracts OBB assets into <code className="mono">Android/obb</code>.</li>
-          </ol>
-        )}
-      </div>
     </div>
   );
 }

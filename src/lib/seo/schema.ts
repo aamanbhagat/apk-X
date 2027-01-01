@@ -52,14 +52,13 @@ export function buildBreadcrumbJsonLd(items: BreadcrumbItem[]) {
 export function buildAppJsonLd(app: AppEntry, categoryName: string, developerName: string) {
   const isGame = app.kind === 'game';
   const url = `${SITE_CONFIG.url}/${app.kind}/${app.slug}`;
-  const fullName = app.modLabel ? `${app.title} (${app.modLabel})` : app.title;
 
   return {
     '@context': 'https://schema.org',
     '@type': isGame ? ['VideoGame', 'MobileApplication'] : 'SoftwareApplication',
-    name: fullName,
+    name: app.title,
     url,
-    description: app.shortDescription,
+    description: app.seo.description || app.shortDescription,
     image: `${SITE_CONFIG.url}${app.iconUrl}`,
     operatingSystem: `Android ${app.latestVersion.minAndroid}+`,
     applicationCategory: isGame ? 'GameApplication' : 'UtilitiesApplication',
@@ -68,7 +67,9 @@ export function buildAppJsonLd(app: AppEntry, categoryName: string, developerNam
     fileSize: app.latestVersion.sizeLabel,
     datePublished: app.createdAt,
     dateModified: app.updatedAt,
-    downloadUrl: `${SITE_CONFIG.url}/download/${app.slug}`,
+    license: app.license,
+    keywords: app.seo.keywords.join(', '),
+    downloadUrl: app.officialStoreUrl || app.latestVersion.mirrorUrls[0]?.url || `${SITE_CONFIG.url}/download/${app.slug}`,
     author: {
       '@type': 'Organization',
       name: developerName,

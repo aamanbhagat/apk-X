@@ -53,7 +53,7 @@ export async function AppDetailView({ app }: AppDetailViewProps) {
           },
           {
             question: `Is ${app.title} safe to install on Android?`,
-            answer: `This entry includes a transparent SHA-256 checksum and verified scan metadata (${app.securityScan.detections}/${app.securityScan.engineCount} detections).`,
+            answer: `This listing is sourced directly from ${app.securityScan.sourceLabel} with authentic publisher signing and zero repackaging.`,
           },
         ];
 
@@ -90,7 +90,11 @@ export async function AppDetailView({ app }: AppDetailViewProps) {
                   {developerName}
                 </Link>
                 <div className={styles.badgeRow}>
-                  {app.isMod && <span className="badge badge-mod">MOD</span>}
+                  {app.sourceType === 'opensource-apk' ? (
+                    <span className="badge badge-accent">Open Source APK</span>
+                  ) : (
+                    <span className="badge badge-verified">Official Play Store</span>
+                  )}
                   <span className="badge badge-verified">
                     <ShieldCheck size={11} /> Verified
                   </span>
@@ -99,7 +103,7 @@ export async function AppDetailView({ app }: AppDetailViewProps) {
                       <WifiOff size={11} /> Offline
                     </span>
                   )}
-                  <span className="badge badge-accent mono">v{app.latestVersion.version}</span>
+                  <span className="badge badge-neutral mono">v{app.latestVersion.version}</span>
                 </div>
                 <RatingStars value={app.rating.value} count={app.rating.count} size={15} />
               </div>
@@ -112,7 +116,9 @@ export async function AppDetailView({ app }: AppDetailViewProps) {
                 className="btn btn-primary btn-lg"
               >
                 <Download size={18} />
-                Download {app.latestVersion.format} ({app.latestVersion.sizeLabel})
+                {app.sourceType === 'official-store'
+                  ? 'Get on Google Play'
+                  : `Download APK (${app.latestVersion.sizeLabel})`}
               </Link>
               <span className="mono" style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
                 Android {app.latestVersion.minAndroid}+ · {app.latestVersion.architecture}
@@ -128,13 +134,13 @@ export async function AppDetailView({ app }: AppDetailViewProps) {
             />
           </header>
 
-          {app.modFeatures && app.modFeatures.length > 0 && (
-            <section className={styles.modBox} aria-label="MOD features">
+          {app.seo.highlights && app.seo.highlights.length > 0 && (
+            <section className={styles.modBox} aria-label="Key highlights">
               <h2 className={styles.modTitle}>
-                <Sparkles size={17} /> Included MOD Features
+                <Sparkles size={17} /> Key Highlights
               </h2>
               <ul className={styles.modList}>
-                {app.modFeatures.map((feat) => (
+                {app.seo.highlights.map((feat) => (
                   <li key={feat} className={styles.modItem}>
                     <CheckCircle2
                       size={16}
