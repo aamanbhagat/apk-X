@@ -1,0 +1,89 @@
+/* APK-X Design System — "Android Precision"
+ * Zero-runtime CSS custom properties for Light mode.
+ * Contrast verified >= 4.6:1 for secondary text and >= 15:1 for primary text.
+ */
+
+:root {
+  /* Surfaces */
+  --bg-canvas: #f5f7f6;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #fafcfb;
+  --bg-subtle: #edf1ef;
+  --bg-header: rgba(245, 247, 246, 0.84);
+  --bg-overlay: rgba(12, 18, 15, 0.52);
+
+  /* Borders */
+  --border-subtle: #e9eeeb;
+  --border-default: #dde4e0;
+  --border-strong: #c4d0ca;
+
+  /* Text */
+  --text-primary: #101714;
+  --text-secondary: #43524b;
+  --text-muted: #5e6f67;
+  --text-inverse: #ffffff;
+
+  /* Primary Brand Accent — Android Emerald */
+  --accent-primary: #0b875b;
+  --accent-primary-hover: #086e4a;
+  --accent-primary-active: #065a3c;
+  --accent-soft: #e6f6ef;
+  --accent-soft-hover: #d4f0e4;
+  --accent-text: #076342;
+
+  /* Semantic Accents */
+  --mod-bg: #fef3c7;
+  --mod-text: #92400e;
+  --mod-border: #fde68a;
+
+  --verified-bg: #e0f2fe;
+  --verified-text: #075985;
+  --verified-border: #bae6fd;
+
+  --offline-bg: #f1f5f9;
+  --offline-text: #334155;
+
+  --star-color: #d97706;
+  --star-empty: #d4ddd8;
+  --danger-color: #dc2626;
+  --danger-soft: #fee2e2;
+
+  /* Elevation & Shadows */
+  --shadow-xs: 0 1px 2px rgba(16, 23, 20, 0.04);
+  --shadow-sm: 0 2px 8px rgba(16, 23, 20, 0.05), 0 1px 2px rgba(16, 23, 20, 0.03);
+  --shadow-md: 0 8px 24px rgba(16, 23, 20, 0.08), 0 2px 6px rgba(16, 23, 20, 0.04);
+  --shadow-lg: 0 20px 48px rgba(16, 23, 20, 0.14), 0 4px 12px rgba(16, 23, 20, 0.06);
+  --icon-inset: inset 0 0 0 1px rgba(16, 23, 20, 0.08);
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-pill: 999px;
+  --radius-icon: 22.5%;
+
+  /* Typography (Self-hosted Variable Fonts) */
+  --font-display: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Spacing & Layout */
+  --container-max: 1280px;
+  --container-px: clamp(16px, 3vw, 28px);
+  --header-height: 64px;
+  --section-gap: clamp(36px, 5vw, 60px);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+
+  /* Z-index */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-header: 40;
+  --z-drawer: 60;
+  --z-modal: 80;
+}

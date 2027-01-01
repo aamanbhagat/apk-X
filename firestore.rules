@@ -1,0 +1,288 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// - Collection catalogApps/{slug} (public catalog overrides, admin-managed):
+//   slug: string (matches doc ID, 3..80, ^[a-z0-9][a-z0-9-]*[a-z0-9]$), immutable
+//   kind: string ('game' | 'app')
+//   title: string (1..100)
+//   packageName: string (1..120)
+//   categorySlug: string (1..48)
+//   version: string (1..32)
+//   sizeLabel: string (1..24)
+//   minAndroid: string (1..16)
+//   format: string ('APK' | 'XAPK' | 'APKS')
+//   isMod: bool
+//   modLabel: string (optional, <= 64)
+//   isOffline: bool
+//   tagline: string (optional, <= 160)
+//   shortDescription: string (optional, <= 320)
+//   changelog: string (optional, <= 500)
+//   iconUrl: string (optional, <= 240, /images/... without '..' or https://...)
+//   updatedAt: timestamp (must equal request.time on create/update)
+//   createdBy: string (UID, 1..128), immutable
+//
+// - Collection reviews/{appSlug}_{uid} (public ratings & comments, owner-scoped):
+//   appSlug: string (3..80, ^[a-z0-9][a-z0-9-]*[a-z0-9]$), immutable
+//   ownerId: string (UID, 1..128), immutable
+//   authorName: string (1..60, bound to request.auth.token.name or 'APK-X User'), immutable
+//   rating: int (1..5)
+//   comment: string (optional, <= 400)
+//   createdAt: timestamp (must equal request.time on create), immutable
+//
+// - Collection submissions/{submissionId} (private PII-bearing tickets):
+//   kind: string ('request-app' | 'feedback' | 'dmca' | 'broken-link'), immutable
+//   ownerId: string (UID, 1..128), immutable
+//   accountEmail: string (verified auth email, <= 120), immutable
+//   name: string (2..80), immutable
+//   email: string (valid ASCII contact email, <= 120), immutable
+//   subject: string (3..140), immutable
+//   targetUrl: string (optional, <= 300, empty or http/https URL), immutable
+//   details: string (12..2000), immutable
+//   status: string ('open' | 'reviewed' | 'resolved'; must be 'open' on create)
+//   createdAt: timestamp (must equal request.time on create), immutable
+//
+// - Collection bookmarks/{uid}_{appSlug} (private user watchlist):
+//   ownerId: string (UID, 1..128), immutable
+//   appSlug: string (3..80, ^[a-z0-9][a-z0-9-]*[a-z0-9]$), immutable
+//   kind: string ('game' | 'app')
+//   title: string (1..100)
+//   version: string (1..32)
+//   iconUrl: string (1..240, /images/... without '..' or https://...)
+//   createdAt: timestamp (must equal request.time on create), immutable
+//
+// Access Matrix:
+// - catalogApps/{slug}: get/list: public; create/update/delete: verified admin only
+// - reviews/{reviewId}: get/list: public (non-PII); create/update: owner only; delete: owner or admin
+// - submissions/{id}: get/list: owner or verified admin; create: signed-in owner (verified email, status='open'); update: verified admin (status only); delete: verified admin
+// - bookmarks/{id}: get: owner or missing doc matching uid_ prefix; list: owner only; create/update/delete: owner only
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated()
+        && request.auth.token.email is string
+        && request.auth.token.email.lower() == 'amanbhagat366@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidEmail(email) {
+      return email is string
+        && email.size() <= 120
+        && email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}$");
+    }
+
+    function isValidOptionalUrl(url) {
+      return url is string
+        && url.size() <= 300
+        && (url == '' || url.matches("^https://.*") || url.matches("^http://.*"));
+    }
+
+    function isValidIconUrl(url) {
+      return url is string
+        && url.size() >= 1
+        && url.size() <= 240
+        && !url.matches(".*[.][.].*")
+        && (url.matches("^/images/.*") || url.matches("^https://.*"));
+    }
+
+    function isValidSlug(slug) {
+      return slug is string
+        && slug.size() >= 3
+        && slug.size() <= 80
+        && slug.matches("^[a-z0-9][a-z0-9-]*[a-z0-9]$");
+    }
+
+    function matchesAuthDisplayName(name) {
+      return name is string
+        && name.size() >= 1
+        && name.size() <= 60
+        && (
+          (
+            ('name' in request.auth.token)
+            && request.auth.token.name is string
+            && request.auth.token.name.size() > 0
+            && (
+              (request.auth.token.name.size() <= 60 && name == request.auth.token.name)
+              || (request.auth.token.name.size() > 60 && name == request.auth.token.name[0:60])
+            )
+          )
+          || (
+            (!('name' in request.auth.token) || !(request.auth.token.name is string) || request.auth.token.name.size() == 0)
+            && name == 'APK-X User'
+          )
+        );
+    }
+
+    function isValidCatalogApp(data) {
+      return hasRequiredFields([
+          'slug', 'kind', 'title', 'packageName', 'categorySlug',
+          'version', 'sizeLabel', 'minAndroid', 'format',
+          'isMod', 'isOffline', 'updatedAt', 'createdBy'
+        ])
+        && hasOnlyAllowedFields([
+          'slug', 'kind', 'title', 'packageName', 'categorySlug',
+          'version', 'sizeLabel', 'minAndroid', 'format',
+          'isMod', 'modLabel', 'isOffline', 'tagline',
+          'shortDescription', 'changelog', 'iconUrl', 'updatedAt', 'createdBy'
+        ])
+        && isValidSlug(data.slug)
+        && data.kind is string && (data.kind == 'game' || data.kind == 'app')
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 100
+        && data.packageName is string && data.packageName.size() >= 1 && data.packageName.size() <= 120
+        && data.categorySlug is string && data.categorySlug.size() >= 1 && data.categorySlug.size() <= 48
+        && data.version is string && data.version.size() >= 1 && data.version.size() <= 32
+        && data.sizeLabel is string && data.sizeLabel.size() >= 1 && data.sizeLabel.size() <= 24
+        && data.minAndroid is string && data.minAndroid.size() >= 1 && data.minAndroid.size() <= 16
+        && data.format is string && (data.format == 'APK' || data.format == 'XAPK' || data.format == 'APKS')
+        && data.isMod is bool
+        && data.isOffline is bool
+        && (!('modLabel' in data) || (data.modLabel is string && data.modLabel.size() <= 64))
+        && (!('tagline' in data) || (data.tagline is string && data.tagline.size() <= 160))
+        && (!('shortDescription' in data) || (data.shortDescription is string && data.shortDescription.size() <= 320))
+        && (!('changelog' in data) || (data.changelog is string && data.changelog.size() <= 500))
+        && (!('iconUrl' in data) || isValidIconUrl(data.iconUrl))
+        && data.updatedAt is timestamp
+        && data.createdBy is string && data.createdBy.size() >= 1 && data.createdBy.size() <= 128;
+    }
+
+    function isValidReview(data) {
+      return hasRequiredFields(['appSlug', 'ownerId', 'authorName', 'rating', 'createdAt'])
+        && hasOnlyAllowedFields(['appSlug', 'ownerId', 'authorName', 'rating', 'comment', 'createdAt'])
+        && isValidSlug(data.appSlug)
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 60
+        && data.rating is int && data.rating >= 1 && data.rating <= 5
+        && (!('comment' in data) || (data.comment is string && data.comment.size() <= 400))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidSubmission(data) {
+      return hasRequiredFields([
+          'kind', 'ownerId', 'accountEmail', 'name', 'email', 'subject', 'details', 'status', 'createdAt'
+        ])
+        && hasOnlyAllowedFields([
+          'kind', 'ownerId', 'accountEmail', 'name', 'email', 'subject', 'targetUrl', 'details', 'status', 'createdAt'
+        ])
+        && data.kind is string
+        && (data.kind == 'request-app' || data.kind == 'feedback' || data.kind == 'dmca' || data.kind == 'broken-link')
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && isValidEmail(data.accountEmail)
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 80
+        && isValidEmail(data.email)
+        && data.subject is string && data.subject.size() >= 3 && data.subject.size() <= 140
+        && (!('targetUrl' in data) || isValidOptionalUrl(data.targetUrl))
+        && data.details is string && data.details.size() >= 12 && data.details.size() <= 2000
+        && data.status is string
+        && (data.status == 'open' || data.status == 'reviewed' || data.status == 'resolved')
+        && data.createdAt is timestamp;
+    }
+
+    function isValidBookmark(data) {
+      return hasRequiredFields(['ownerId', 'appSlug', 'kind', 'title', 'version', 'iconUrl', 'createdAt'])
+        && hasOnlyAllowedFields(['ownerId', 'appSlug', 'kind', 'title', 'version', 'iconUrl', 'createdAt'])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && isValidSlug(data.appSlug)
+        && data.kind is string && (data.kind == 'game' || data.kind == 'app')
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 100
+        && data.version is string && data.version.size() >= 1 && data.version.size() <= 32
+        && isValidIconUrl(data.iconUrl)
+        && data.createdAt is timestamp;
+    }
+
+    match /catalogApps/{slug} {
+      allow get, list: if true;
+      allow create: if isAdmin()
+        && isValidCatalogApp(request.resource.data)
+        && request.resource.data.slug == slug
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidCatalogApp(request.resource.data)
+        && areImmutableFieldsUnchanged(['slug', 'createdBy'])
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isAdmin();
+    }
+
+    match /reviews/{reviewId} {
+      allow get, list: if true;
+      allow create: if isAuthenticated()
+        && isValidReview(request.resource.data)
+        && request.resource.data.ownerId == request.auth.uid
+        && matchesAuthDisplayName(request.resource.data.authorName)
+        && request.resource.data.createdAt == request.time
+        && reviewId == request.resource.data.appSlug + '_' + request.auth.uid;
+      allow update: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid
+        && isValidReview(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId', 'appSlug', 'authorName', 'createdAt']);
+      allow delete: if isAuthenticated()
+        && (resource.data.ownerId == request.auth.uid || isAdmin());
+    }
+
+    match /submissions/{submissionId} {
+      allow get, list: if isAdmin()
+        || (isAuthenticated() && resource.data.ownerId == request.auth.uid);
+      allow create: if isAuthenticated()
+        && request.auth.token.email_verified == true
+        && isValidSubmission(request.resource.data)
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.accountEmail == request.auth.token.email
+        && request.resource.data.status == 'open'
+        && request.resource.data.createdAt == request.time;
+      allow update: if isAdmin()
+        && isValidSubmission(request.resource.data)
+        && areImmutableFieldsUnchanged([
+          'kind', 'ownerId', 'accountEmail', 'name', 'email',
+          'subject', 'targetUrl', 'details', 'createdAt'
+        ])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
+      allow delete: if isAdmin();
+    }
+
+    match /bookmarks/{bookmarkId} {
+      allow get: if isAuthenticated()
+        && (
+          (
+            resource == null
+            && bookmarkId.size() > request.auth.uid.size() + 3
+            && bookmarkId[0:request.auth.uid.size() + 1] == request.auth.uid + '_'
+            && bookmarkId[request.auth.uid.size() + 1:bookmarkId.size()].matches("^[a-z0-9][a-z0-9-]*[a-z0-9]$")
+          )
+          || (resource != null && resource.data.ownerId == request.auth.uid)
+        );
+      allow list: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid;
+      allow create: if isAuthenticated()
+        && isValidBookmark(request.resource.data)
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && bookmarkId == request.auth.uid + '_' + request.resource.data.appSlug;
+      allow update: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid
+        && isValidBookmark(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId', 'appSlug', 'createdAt']);
+      allow delete: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

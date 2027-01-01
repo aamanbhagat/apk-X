@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "CatalogAppOverride": {
+      "title": "Catalog App Entry",
+      "description": "Admin-managed Android game or app listing stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[a-z0-9][a-z0-9-]{1,78}[a-z0-9]$"
+        },
+        "kind": { "type": "string", "enum": ["game", "app"] },
+        "title": { "type": "string", "maxLength": 100 },
+        "packageName": { "type": "string", "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "shortDescription": { "type": "string", "maxLength": 320 },
+        "categorySlug": { "type": "string", "maxLength": 48 },
+        "version": { "type": "string", "maxLength": 32 },
+        "sizeLabel": { "type": "string", "maxLength": 24 },
+        "minAndroid": { "type": "string", "maxLength": 16 },
+        "format": { "type": "string", "enum": ["APK", "XAPK", "APKS"] },
+        "isMod": { "type": "boolean" },
+        "modLabel": { "type": "string", "maxLength": 64 },
+        "isOffline": { "type": "boolean" },
+        "changelog": { "type": "string", "maxLength": 500 },
+        "iconUrl": { "type": "string", "maxLength": 240 },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Firestore server timestamp" },
+        "createdBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": [
+        "slug",
+        "kind",
+        "title",
+        "packageName",
+        "categorySlug",
+        "version",
+        "sizeLabel",
+        "minAndroid",
+        "format",
+        "isMod",
+        "isOffline",
+        "updatedAt",
+        "createdBy"
+      ]
+    },
+    "UserReview": {
+      "title": "User Review",
+      "description": "Authenticated user rating and short comment for a game or app.",
+      "type": "object",
+      "properties": {
+        "appSlug": { "type": "string", "maxLength": 80, "pattern": "^[a-z0-9][a-z0-9-]*[a-z0-9]$" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 60 },
+        "rating": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "comment": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Firestore server timestamp" }
+      },
+      "required": ["appSlug", "ownerId", "authorName", "rating", "createdAt"]
+    },
+    "Submission": {
+      "title": "Catalog Submission",
+      "description": "Authenticated user request, feedback, broken-link report, or DMCA notice.",
+      "type": "object",
+      "properties": {
+        "kind": { "type": "string", "enum": ["request-app", "feedback", "dmca", "broken-link"] },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "accountEmail": { "type": "string", "maxLength": 120 },
+        "name": { "type": "string", "maxLength": 80 },
+        "email": { "type": "string", "maxLength": 120 },
+        "subject": { "type": "string", "maxLength": 140 },
+        "targetUrl": { "type": "string", "maxLength": 300 },
+        "details": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["open", "reviewed", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Firestore server timestamp" }
+      },
+      "required": [
+        "kind",
+        "ownerId",
+        "accountEmail",
+        "name",
+        "email",
+        "subject",
+        "details",
+        "status",
+        "createdAt"
+      ]
+    },
+    "Bookmark": {
+      "title": "Saved Watchlist Bookmark",
+      "description": "User-saved game or app tracked for future updates.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "appSlug": { "type": "string", "maxLength": 80, "pattern": "^[a-z0-9][a-z0-9-]*[a-z0-9]$" },
+        "kind": { "type": "string", "enum": ["game", "app"] },
+        "title": { "type": "string", "maxLength": 100 },
+        "version": { "type": "string", "maxLength": 32 },
+        "iconUrl": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Firestore server timestamp" }
+      },
+      "required": ["ownerId", "appSlug", "kind", "title", "version", "iconUrl", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/catalogApps/{slug}": {
+      "schema": "CatalogAppOverride",
+      "description": "Publicly readable catalog apps created or updated by admins."
+    },
+    "/reviews/{reviewId}": {
+      "schema": "UserReview",
+      "description": "Publicly readable user ratings & comments; writable only by ownerId."
+    },
+    "/submissions/{submissionId}": {
+      "schema": "Submission",
+      "description": "Private user submissions readable/creatable by ownerId; managed by admins."
+    },
+    "/bookmarks/{bookmarkId}": {
+      "schema": "Bookmark",
+      "description": "Private user watchlist bookmarks scoped strictly to ownerId."
+    }
+  }
+}

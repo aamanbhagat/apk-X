@@ -1,0 +1,88 @@
+import type { Developer } from '@/types/catalog';
+
+export const DEVELOPERS: Developer[] = [
+  {
+    slug: 'apex-interactive',
+    name: 'Apex Interactive',
+    country: 'Sweden',
+    website: 'https://example.com/apex-interactive',
+    bio: 'Independent mobile racing and physics studio crafting high-frame-rate drift and motorsport experiences for Android.',
+  },
+  {
+    slug: 'kuro-forge',
+    name: 'Kuro Forge Studio',
+    country: 'Japan',
+    website: 'https://example.com/kuro-forge',
+    bio: 'Action-RPG specialists focused on tight parry mechanics, stylized art direction, and offline campaign depth.',
+  },
+  {
+    slug: 'meadowlark-games',
+    name: 'Meadowlark Games',
+    country: 'Finland',
+    website: 'https://example.com/meadowlark',
+    bio: 'Cozy simulation developers creating relaxing farming valleys and community-driven town builders.',
+  },
+  {
+    slug: 'citadel-works',
+    name: 'Citadel Works',
+    country: 'Poland',
+    website: 'https://example.com/citadel-works',
+    bio: 'Strategy and tower-defense veterans building tactical medieval campaigns with zero pay-to-win walls.',
+  },
+  {
+    slug: 'brightgem-lab',
+    name: 'BrightGem Lab',
+    country: 'Canada',
+    website: 'https://example.com/brightgem',
+    bio: 'Casual puzzle designers crafting crisp, colorblind-friendly match-3 and tile-matching games.',
+  },
+  {
+    slug: 'pitchline-sports',
+    name: 'Pitchline Sports',
+    country: 'United Kingdom',
+    website: 'https://example.com/pitchline',
+    bio: 'Sports simulation creators known for responsive touch dribbling, realistic stadium physics, and league depth.',
+  },
+  {
+    slug: 'stratosphere-arcades',
+    name: 'Stratosphere Arcades',
+    country: 'Germany',
+    website: 'https://example.com/stratosphere',
+    bio: 'Classic arcade shooters and reflex-driven runners optimized for 120Hz Android displays.',
+  },
+  {
+    slug: 'voxelcraft-collective',
+    name: 'VoxelCraft Collective',
+    country: 'Netherlands',
+    website: 'https://example.com/voxelcraft',
+    bio: 'Open-world sandbox builders passionate about creative survival loops and cross-device worlds.',
+  },
+  {
+    slug: 'veridian-security',
+    name: 'Veridian Security Lab',
+    country: 'Switzerland',
+    website: 'https://example.com/veridian',
+    bio: 'Privacy-first utility engineers delivering fast WireGuard VPNs, DNS shields, and open audit reports.',
+  },
+  {
+    slug: 'framecraft-apps',
+    name: 'FrameCraft Labs',
+    country: 'United States',
+    website: 'https://example.com/framecraft',
+    bio: 'Mobile video and photo tooling team focused on hardware-accelerated timelines and color precision.',
+  },
+  {
+    slug: 'nordic-utils',
+    name: 'Nordic Utilities',
+    country: 'Norway',
+    website: 'https://example.com/nordic-utils',
+    bio: 'Lightweight, battery-friendly Android utilities including file managers, launchers, and media players.',
+  },
+  {
+    slug: 'pulse-labs',
+    name: 'Pulse Health & Audio',
+    country: 'India',
+    website: 'https://example.com/pulse-labs',
+    bio: 'Creators of distraction-free fitness trackers, weather radar tools, and hi-fi Android audio apps.',
+  },
+];
