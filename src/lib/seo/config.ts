@@ -4,7 +4,7 @@ export const SITE_CONFIG = {
   description:
     'Download the latest verified Android games, MOD APKs, apps, and step-by-step XAPK/OBB install guides. Fast mirrors, transparent SHA-256 checksums, zero clutter.',
   url: (
-    process.env.NEXT_PUBLIC_SITE_URL || 'https://apk-x-583798397318.asia-south1.run.app'
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://apk-x-store.cloud.run'
   ).replace(/\/$/, ''),
   locale: 'en_US',
   email: 'dmca@apk-x.example.com',
