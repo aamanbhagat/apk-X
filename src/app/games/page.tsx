@@ -11,9 +11,9 @@ import { buildPageMetadata } from '@/lib/seo/metadata';
 import { buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/schema';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Android Games APK — Free & MOD Downloads',
+  title: 'Android Games — Open-Source APKs & Official Links',
   description:
-    'Browse verified Android games across 17 genres including Action, Racing, Simulation, Strategy, Puzzle, and Arcade. Fast mirrors with SHA-256 checksums.',
+    'Browse real Android games across Action, Arcade, Strategy, Racing, Emulators, and Puzzle genres with direct F-Droid APK downloads and official store links.',
   path: '/games',
 });
 
@@ -54,8 +54,8 @@ export default async function GamesPage({ searchParams }: GamesPageProps) {
       <header className="catalog-header">
         <h1>Android Games Catalog</h1>
         <p>
-          Discover verified Android games across 17 genres — filter by MOD releases, offline play,
-          rating, or newest updates.
+          Discover verified Android games — filter by open-source APKs, offline play, ratings, or
+          newest version releases.
         </p>
       </header>
 

@@ -51,7 +51,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download VLC 3.7.2 APK for Android (Official & Safe)",
+      "title": "VLC 3.7.2 APK for Android",
       "description": "Download VLC v3.7.2 (47.3 MB, arm64-v8a) official GNU General Public License v3.0 only APK for Android 4.2+. The best video and music player. Fast and “just wor",
       "keywords": [
         "VLC APK",
@@ -244,7 +244,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download NewPipe 0.29.3 APK for Android (Official & Safe)",
+      "title": "NewPipe 0.29.3 APK for Android",
       "description": "Download NewPipe v0.29.3 (16.2 MB, arm64-v8a) official GNU General Public License v3.0 or later APK for Android 6.0+. Lightweight YouTube frontend",
       "keywords": [
         "NewPipe APK",
@@ -405,7 +405,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download Fennec F-Droid 162.0.1 APK for Android (Official & Safe)",
+      "title": "Fennec F-Droid 162.0.1 APK for Android",
       "description": "Download Fennec F-Droid v162.0.1 (127.3 MB, arm64-v8a) official Mozilla Public License 2.0 APK for Android 8.0+. Browse the web",
       "keywords": [
         "Fennec F-Droid APK",
@@ -598,7 +598,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download DuckDuckGo Privacy Browser 5.307.0 APK for Android (Official & Safe)",
+      "title": "DuckDuckGo Browser 5.307.0 APK for Android",
       "description": "Download DuckDuckGo Privacy Browser v5.307.0 (110.5 MB, arm64-v8a) official Apache License 2.0 APK for Android 9.0+. Privacy, simplified",
       "keywords": [
         "DuckDuckGo Privacy Browser APK",
@@ -791,7 +791,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download LocalSend 1.19.1 APK for Android (Official & Safe)",
+      "title": "LocalSend 1.19.1 APK for Android",
       "description": "Download LocalSend v1.19.1 (44.7 MB, arm64-v8a) official Apache License 2.0 APK for Android 7.0+. Cross-Platform file sharing solution via WiFi.",
       "keywords": [
         "LocalSend APK",
@@ -985,7 +985,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download Termux 0.119.0-beta.3 APK for Android (Official & Safe)",
+      "title": "Termux 0.119.0 APK for Android",
       "description": "Download Termux v0.119.0-beta.3 (109.6 MB, arm64-v8a) official GNU General Public License v3.0 only APK for Android 7.0+. Terminal emulator with packages",
       "keywords": [
         "Termux APK",
@@ -1179,7 +1179,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download KeePassDX Passkey Vault 4.6.3 APK for Android (Official & Safe)",
+      "title": "KeePassDX 4.6.3 APK for Android",
       "description": "Download KeePassDX Passkey Vault v4.6.3 (15.6 MB, arm64-v8a) official GNU General Public License v3.0 or later APK for Android 4.4+. Manage Passkey / Password i",
       "keywords": [
         "KeePassDX Passkey Vault APK",
@@ -1373,7 +1373,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download Aegis Authenticator 3.4.3 APK for Android (Official & Safe)",
+      "title": "Aegis Authenticator 3.4.3 APK for Android",
       "description": "Download Aegis Authenticator v3.4.3 (6.6 MB, arm64-v8a) official GNU General Public License v3.0 only APK for Android 6.0+. Free, secure and open source 2FA app",
       "keywords": [
         "Aegis Authenticator APK",
@@ -1566,7 +1566,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download AntennaPod 3.13.0 APK for Android (Official & Safe)",
+      "title": "AntennaPod 3.13.0 APK for Android",
       "description": "Download AntennaPod v3.13.0 (15.8 MB, arm64-v8a) official GNU General Public License v3.0 only APK for Android 6.0+. Easy-to-use, flexible and open-source podca",
       "keywords": [
         "AntennaPod APK",
@@ -1759,7 +1759,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download Organic Maps 2026.12.26-2-FDroid APK for Android (Official & Safe)",
+      "title": "Organic Maps 2026.12.26-2 APK for Android",
       "description": "Download Organic Maps v2026.12.26-2-FDroid (63.0 MB, arm64-v8a) official Apache License 2.0 APK for Android 5.0+. Get reliable offline maps with GPS navigation",
       "keywords": [
         "Organic Maps APK",
@@ -1953,7 +1953,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download OsmAnd~ 5.5.4 APK for Android (Official & Safe)",
+      "title": "OsmAnd~ 5.5.4 APK for Android",
       "description": "Download OsmAnd~ v5.5.4 (149.8 MB, arm64-v8a) official GNU General Public License v3.0 only APK for Android 7.0+. Global Mobile Map Viewing & Navigation for Off",
       "keywords": [
         "OsmAnd~ APK",
@@ -2147,7 +2147,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download Kodi 21.3 APK for Android (Official & Safe)",
+      "title": "Kodi 21.3 APK for Android",
       "description": "Download Kodi v21.3 (173.4 MB, arm64-v8a) official GNU General Public License v2.0 or later APK for Android 5.0+. Media center",
       "keywords": [
         "Kodi APK",
@@ -2308,7 +2308,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download Jellyfin 2.7.3 APK for Android (Official & Safe)",
+      "title": "Jellyfin 2.7.3 APK for Android",
       "description": "Download Jellyfin v2.7.3 (8.5 MB, arm64-v8a) official GNU General Public License v2.0 or later APK for Android 5.0+. Mobile client for Jellyfin, the free softwa",
       "keywords": [
         "Jellyfin APK",
@@ -2501,7 +2501,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download KDE Connect 1.37.8 APK for Android (Official & Safe)",
+      "title": "KDE Connect 1.37.8 APK for Android",
       "description": "Download KDE Connect v1.37.8 (7.0 MB, arm64-v8a) official GNU General Public License v3.0 only APK for Android 6.0+. KDE Connect integrates your smartphone and",
       "keywords": [
         "KDE Connect APK",
@@ -2695,7 +2695,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download Nextcloud 35.1.1 APK for Android (Official & Safe)",
+      "title": "Nextcloud 35.1.1 APK for Android",
       "description": "Download Nextcloud v35.1.1 (103.9 MB, arm64-v8a) official GNU General Public License v2.0 only APK for Android 9.0+. Synchronization client",
       "keywords": [
         "Nextcloud APK",
@@ -2889,7 +2889,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download KOReader 2026.07.1 APK for Android (Official & Safe)",
+      "title": "KOReader 2026.07.1 APK for Android",
       "description": "Download KOReader v2026.07.1 (28.7 MB, arm64-v8a) official GNU Affero General Public License v3.0 only APK for Android 4.3+. Ebook reader",
       "keywords": [
         "KOReader APK",
@@ -3082,7 +3082,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download Thunderbird: Free Your Inbox 26.1 APK for Android (Official & Safe)",
+      "title": "Thunderbird 26.1 APK for Android",
       "description": "Download Thunderbird: Free Your Inbox v26.1 (11.2 MB, arm64-v8a) official Apache License 2.0 APK for Android 7.0+. Thunderbird is a 100% open source, privacy fo",
       "keywords": [
         "Thunderbird: Free Your Inbox APK",
@@ -3275,7 +3275,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download K-9 Mail 26.1 APK for Android (Official & Safe)",
+      "title": "K-9 Mail 26.1 APK for Android",
       "description": "Download K-9 Mail v26.1 (10.7 MB, arm64-v8a) official Apache License 2.0 APK for Android 7.0+. Full-featured email client",
       "keywords": [
         "K-9 Mail APK",
@@ -3468,7 +3468,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download Breezy Weather 6.2.3_freenet APK for Android (Official & Safe)",
+      "title": "Breezy Weather 6.2.3 APK for Android",
       "description": "Download Breezy Weather v6.2.3_freenet (19.9 MB, arm64-v8a) official GNU Lesser General Public License v3.0 only APK for Android 7.0+. A feature-rich weather ap",
       "keywords": [
         "Breezy Weather APK",
@@ -3662,7 +3662,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download Fossify File Manager 1.6.5 APK for Android (Official & Safe)",
+      "title": "Fossify File Manager 1.6.5 APK for Android",
       "description": "Download Fossify File Manager v1.6.5 (9.6 MB, arm64-v8a) official GNU General Public License v3.0 only APK for Android 8.0+. Handy, lightweight, open-source fil",
       "keywords": [
         "Fossify File Manager APK",
@@ -3856,7 +3856,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download Fossify Gallery 1.14.3 APK for Android (Official & Safe)",
+      "title": "Fossify Gallery 1.14.3 APK for Android",
       "description": "Download Fossify Gallery v1.14.3 (36.8 MB, arm64-v8a) official GNU General Public License v3.0 only APK for Android 8.0+. Gallery with Photo editor. No Ads, Ope",
       "keywords": [
         "Fossify Gallery APK",
@@ -4050,7 +4050,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download Fossify Calendar 1.12.2 APK for Android (Official & Safe)",
+      "title": "Fossify Calendar 1.12.2 APK for Android",
       "description": "Download Fossify Calendar v1.12.2 (7.8 MB, arm64-v8a) official GNU General Public License v3.0 only APK for Android 8.0+. Securely plan, schedule, and set remin",
       "keywords": [
         "Fossify Calendar APK",
@@ -4244,7 +4244,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download Fossify Music Player 1.8.6 APK for Android (Official & Safe)",
+      "title": "Fossify Music Player 1.8.6 APK for Android",
       "description": "Download Fossify Music Player v1.8.6 (10.6 MB, arm64-v8a) official GNU General Public License v3.0 only APK for Android 8.0+. Open-source and Ad-free Music Play",
       "keywords": [
         "Fossify Music Player APK",
@@ -4437,7 +4437,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download Fossify Voice Recorder Beta 1.7.5 APK for Android (Official & Safe)",
+      "title": "Fossify Voice Recorder 1.7.5 APK for Android",
       "description": "Download Fossify Voice Recorder Beta v1.7.5 (7.0 MB, arm64-v8a) official GNU General Public License v3.0 only APK for Android 8.0+. Record anything with this Op",
       "keywords": [
         "Fossify Voice Recorder Beta APK",
@@ -4627,7 +4627,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download Fossify Paint Beta 1.4.0 APK for Android (Official & Safe)",
+      "title": "Fossify Paint 1.4.0 APK for Android",
       "description": "Download Fossify Paint Beta v1.4.0 (7.3 MB, arm64-v8a) official GNU General Public License v3.0 only APK for Android 8.0+. Quick, easy and open source drawing a",
       "keywords": [
         "Fossify Paint Beta APK",
@@ -4820,7 +4820,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download Seal 1.13.1-(F-Droid) APK for Android (Official & Safe)",
+      "title": "Seal 1.13.1 APK for Android",
       "description": "Download Seal v1.13.1-(F-Droid) (41.1 MB, arm64-v8a) official GNU General Public License v3.0 only APK for Android 5.0+. Video/Audio downloader designed and the",
       "keywords": [
         "Seal APK",
@@ -5013,7 +5013,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download Amaze File Manager 3.11.5 APK for Android (Official & Safe)",
+      "title": "Amaze File Manager 3.11.5 APK for Android",
       "description": "Download Amaze File Manager v3.11.5 (12.2 MB, arm64-v8a) official GNU General Public License v3.0 or later APK for Android 6.0+. An open-source file manager fol",
       "keywords": [
         "Amaze File Manager APK",
@@ -5206,7 +5206,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download Aurora Store 4.8.6 APK for Android (Official & Safe)",
+      "title": "Aurora Store 4.8.6 APK for Android",
       "description": "Download Aurora Store v4.8.6 (9.5 MB, arm64-v8a) official GNU General Public License v3.0 or later APK for Android 6.0+. An unofficial FOSS client to Google Pla",
       "keywords": [
         "Aurora Store APK",
@@ -5397,7 +5397,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download F-Droid 2.1.0-alpha1 APK for Android (Official & Safe)",
+      "title": "F-Droid 2.1.0 APK for Android",
       "description": "Download F-Droid v2.1.0-alpha1 (12.5 MB, arm64-v8a) official GNU General Public License v3.0 or later APK for Android 7.0+. The app store that respects freedom",
       "keywords": [
         "F-Droid APK",
@@ -5590,7 +5590,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download Obtainium 1.7.4 APK for Android (Official & Safe)",
+      "title": "Obtainium 1.7.4 APK for Android",
       "description": "Download Obtainium v1.7.4 (33.0 MB, arm64-v8a) official GNU General Public License v3.0 only APK for Android 8.0+. Get Android app updates directly from the sou",
       "keywords": [
         "Obtainium APK",
@@ -5784,7 +5784,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download HeliBoard 4.2 APK for Android (Official & Safe)",
+      "title": "HeliBoard 4.2 APK for Android",
       "description": "Download HeliBoard v4.2 (21.4 MB, arm64-v8a) official GNU General Public License v3.0 only APK for Android 5.0+. Customizable open-source keyboard",
       "keywords": [
         "HeliBoard APK",
@@ -5978,7 +5978,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download Open Camera 1.57.1 APK for Android (Official & Safe)",
+      "title": "Open Camera 1.57.1 APK for Android",
       "description": "Download Open Camera v1.57.1 (5.0 MB, universal) official GNU General Public License v3.0 or later APK for Android 6.0+. Camera App",
       "keywords": [
         "Open Camera APK",
@@ -6172,7 +6172,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download Joplin 3.7.14 APK for Android (Official & Safe)",
+      "title": "Joplin 3.7.14 APK for Android",
       "description": "Download Joplin v3.7.14 (147.9 MB, arm64-v8a) official MIT License APK for Android 7.0+. A note taking and to-do app with sync between Linux, macOS, Windows, an",
       "keywords": [
         "Joplin APK",
@@ -6366,7 +6366,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download AnkiDroid: Flashcards 2.25.3 APK for Android (Official & Safe)",
+      "title": "AnkiDroid 2.25.3 APK for Android",
       "description": "Download AnkiDroid: Flashcards v2.25.3 (39.4 MB, arm64-v8a) official GNU Affero General Public License v3.0 or later APK for Android 7.0+. Memorize anything wit",
       "keywords": [
         "AnkiDroid: Flashcards APK",
@@ -6559,7 +6559,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download LibreTorrent 4.2.1 APK for Android (Official & Safe)",
+      "title": "LibreTorrent 4.2.1 APK for Android",
       "description": "Download LibreTorrent v4.2.1 (21.8 MB, arm64-v8a) official GNU General Public License v3.0 or later APK for Android 7.0+. Copylefted libre software torrent clie",
       "keywords": [
         "LibreTorrent APK",
@@ -6752,7 +6752,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download Element Classic 1.6.62 APK for Android (Official & Safe)",
+      "title": "Element Classic 1.6.62 APK for Android",
       "description": "Download Element Classic v1.6.62 (69.1 MB, arm64-v8a) official GNU Affero General Public License v3.0 or later APK for Android 5.0+. Previous generation Element",
       "keywords": [
         "Element Classic APK",
@@ -6945,7 +6945,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download Wikipedia r/50625-r-2026-12-14 APK for Android (Official & Safe)",
+      "title": "Wikipedia 50625-r-2026-12-14 APK for Android",
       "description": "Download Wikipedia vr/50625-r-2026-12-14 (103.9 MB, arm64-v8a) official Apache License 2.0 APK for Android 7.0+. The official app for Wikipedia, the world’s lar",
       "keywords": [
         "Wikipedia APK",
@@ -7138,7 +7138,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download Tasks.org: Open-source To-Do Lists & Reminders 15.15 APK for Android (Official & Safe)",
+      "title": "Tasks.org 15.15 APK for Android",
       "description": "Download Tasks.org: Open-source To-Do Lists & Reminders v15.15 (25.0 MB, arm64-v8a) official GNU General Public License v3.0 only APK for Android 8.0+. Private,",
       "keywords": [
         "Tasks.org: Open-source To-Do Lists & Reminders APK",
@@ -7332,7 +7332,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download Mullvad VPN: privacy is a universal right 2026.14 APK for Android (Official & Safe)",
+      "title": "Mullvad VPN 2026.14 APK for Android",
       "description": "Download Mullvad VPN: privacy is a universal right v2026.14 (39.0 MB, arm64-v8a) official GNU General Public License v3.0 or later APK for Android 9.0+. Protect",
       "keywords": [
         "Mullvad VPN: privacy is a universal right APK",
@@ -7525,7 +7525,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download Olauncher 6.10.27 APK for Android (Official & Safe)",
+      "title": "Olauncher 6.10.27 APK for Android",
       "description": "Download Olauncher v6.10.27 (2.4 MB, universal) official GNU General Public License v3.0 only APK for Android 7.0+. Minimal launcher app with daily new wallpape",
       "keywords": [
         "Olauncher APK",
@@ -7717,7 +7717,7 @@ export const APPS: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download LibreTube 32.1 APK for Android (Official & Safe)",
+      "title": "LibreTube 32.1 APK for Android",
       "description": "Download LibreTube v32.1 (8.8 MB, universal) official GNU General Public License v3.0 or later APK for Android 8.0+. Alternative frontend for YouTube with focus",
       "keywords": [
         "LibreTube APK",
@@ -7904,7 +7904,7 @@ export const APPS: AppEntry[] = [
       "google-play"
     ],
     "seo": {
-      "title": "WhatsApp Messenger 2.26.25.72 for Android — Official Download & Version Info",
+      "title": "WhatsApp Messenger 2.26.25.72 for Android",
       "description": "Get WhatsApp Messenger v2.26.25.72 (com.whatsapp) safely from the official Google Play Store. Check version history, features, compatibility, and FAQs on APK-X.",
       "keywords": [
         "WhatsApp Messenger APK",
@@ -8060,7 +8060,7 @@ export const APPS: AppEntry[] = [
       "google-play"
     ],
     "seo": {
-      "title": "Telegram 12.2.1 for Android — Official Download & Version Info",
+      "title": "Telegram 12.2.1 — Official Android Info",
       "description": "Get Telegram v12.2.1 (org.telegram.messenger) safely from the official Google Play Store. Check version history, features, compatibility, and FAQs on APK-X.",
       "keywords": [
         "Telegram APK",
@@ -8216,7 +8216,7 @@ export const APPS: AppEntry[] = [
       "google-play"
     ],
     "seo": {
-      "title": "Instagram 362.0.0 for Android — Official Download & Version Info",
+      "title": "Instagram 362.0.0 — Official Android Info",
       "description": "Get Instagram v362.0.0 (com.instagram.android) safely from the official Google Play Store. Check version history, features, compatibility, and FAQs on APK-X.",
       "keywords": [
         "Instagram APK",
@@ -8372,7 +8372,7 @@ export const APPS: AppEntry[] = [
       "google-play"
     ],
     "seo": {
-      "title": "Spotify: Music and Podcasts 9.0.14 for Android — Official Download & Version Info",
+      "title": "Spotify 9.0.14 — Official Android Info",
       "description": "Get Spotify: Music and Podcasts v9.0.14 (com.spotify.music) safely from the official Google Play Store. Check version history, features, compatibility, and FAQs",
       "keywords": [
         "Spotify: Music and Podcasts APK",
@@ -8528,7 +8528,7 @@ export const APPS: AppEntry[] = [
       "google-play"
     ],
     "seo": {
-      "title": "Discord 260.15 for Android — Official Download & Version Info",
+      "title": "Discord 260.15 — Official Android Info",
       "description": "Get Discord v260.15 (com.discord) safely from the official Google Play Store. Check version history, features, compatibility, and FAQs on APK-X.",
       "keywords": [
         "Discord APK",
@@ -8684,7 +8684,7 @@ export const APPS: AppEntry[] = [
       "google-play"
     ],
     "seo": {
-      "title": "Google Chrome 134.0.6998 for Android — Official Download & Version Info",
+      "title": "Google Chrome 134.0.6998 — Official Android Info",
       "description": "Get Google Chrome v134.0.6998 (com.android.chrome) safely from the official Google Play Store. Check version history, features, compatibility, and FAQs on APK-X",
       "keywords": [
         "Google Chrome APK",
@@ -8840,7 +8840,7 @@ export const APPS: AppEntry[] = [
       "google-play"
     ],
     "seo": {
-      "title": "CapCut - Video Editor 13.4.0 for Android — Official Download & Version Info",
+      "title": "CapCut 13.4.0 — Official Android Info",
       "description": "Get CapCut - Video Editor v13.4.0 (com.lemon.lvoverseas) safely from the official Google Play Store. Check version history, features, compatibility, and FAQs on",
       "keywords": [
         "CapCut - Video Editor APK",
@@ -8996,7 +8996,7 @@ export const APPS: AppEntry[] = [
       "google-play"
     ],
     "seo": {
-      "title": "Adobe Lightroom Photo Editor 10.1.0 for Android — Official Download & Version Info",
+      "title": "Adobe Lightroom 10.1.0 — Official Android Info",
       "description": "Get Adobe Lightroom Photo Editor v10.1.0 (com.adobe.lrmobile) safely from the official Google Play Store. Check version history, features, compatibility, and FA",
       "keywords": [
         "Adobe Lightroom Photo Editor APK",

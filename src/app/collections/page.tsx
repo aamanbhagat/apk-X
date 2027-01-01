@@ -11,7 +11,7 @@ import { buildBreadcrumbJsonLd } from '@/lib/seo/schema';
 export const metadata: Metadata = buildPageMetadata({
   title: 'Curated Android APK Collections',
   description:
-    'Hand-picked APK-X collections: best offline games, top MOD games, lightweight apps under 50 MB, pro video/photo editors, and privacy tools.',
+    'Hand-picked APK-X collections: open-source direct APKs, official Play Store favorites, retro emulators, lightweight apps under 50 MB, and privacy tools.',
   path: '/collections',
 });
 

@@ -24,7 +24,7 @@ export default function RequestAppPage() {
         kind="request-app"
         subjectLabel="App or Game Title"
         subjectPlaceholder="e.g. VLC for Android v3.7.3"
-        detailsPlaceholder="Mention Android version, architecture (arm64-v8a / universal), and whether you need a MOD or original build."
+        detailsPlaceholder="Mention Android version, architecture (arm64-v8a / universal), and an official F-Droid, GitHub, or Google Play link."
         includeUrl
         submitLabel="Submit App Request"
       />

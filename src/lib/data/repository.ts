@@ -57,6 +57,12 @@ function searchScore(entry: AppEntry, query: string): number {
   return score;
 }
 
+/** Returns true when an entry has its own raster app icon rather than a generated SVG monogram. */
+export function hasOwnIcon(entry: Pick<AppEntry, 'iconUrl'>): boolean {
+  const url = entry.iconUrl?.trim().toLowerCase() ?? '';
+  return url.length > 0 && !url.endsWith('.svg');
+}
+
 export async function getApps(params: AppQueryParams = {}): Promise<PaginatedResult<AppEntry>> {
   const {
     kind,
@@ -65,6 +71,7 @@ export async function getApps(params: AppQueryParams = {}): Promise<PaginatedRes
     isMod,
     isOffline,
     isFeatured,
+    hasOwnIcon: requireOwnIcon,
     sourceType,
     q,
     sort = 'updated',
@@ -81,6 +88,9 @@ export async function getApps(params: AppQueryParams = {}): Promise<PaginatedRes
   if (typeof isMod === 'boolean') filtered = filtered.filter((item) => item.isMod === isMod);
   if (typeof isOffline === 'boolean') filtered = filtered.filter((item) => item.isOffline === isOffline);
   if (typeof isFeatured === 'boolean') filtered = filtered.filter((item) => item.isFeatured === isFeatured);
+  if (typeof requireOwnIcon === 'boolean') {
+    filtered = filtered.filter((item) => hasOwnIcon(item) === requireOwnIcon);
+  }
 
   if (q && q.trim().length > 0) {
     filtered = filtered

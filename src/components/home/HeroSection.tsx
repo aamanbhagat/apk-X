@@ -9,8 +9,8 @@ export function HeroSection() {
       <div className={styles.intro}>
         <h1 className={styles.title}>Android games &amp; apps, verified and fast.</h1>
         <p className={styles.subtitle}>
-          Download the latest APK, XAPK, and MOD releases with transparent SHA-256 checksums,
-          multi-mirror links, and zero-clutter install guides.
+          Explore direct open-source F-Droid APKs, previous versions, and official Google Play
+          listings with zero clutter and transparent specs.
         </p>
 
         <form action="/search" method="GET" className={styles.searchForm} role="search">
@@ -22,7 +22,7 @@ export function HeroSection() {
             id="hero-search-input"
             name="q"
             type="search"
-            placeholder="Search games, apps, or MOD features…"
+            placeholder="Search games, apps, or emulators…"
             className={styles.searchInput}
           />
           <button type="submit" className="btn btn-primary">
@@ -32,22 +32,22 @@ export function HeroSection() {
 
         <div className={styles.quickRow}>
           <span>Trending:</span>
-          <Link href="/mods" className={styles.quickChip}>MOD Games</Link>
-          <Link href="/games/race" className={styles.quickChip}>Racing</Link>
-          <Link href="/games/action" className={styles.quickChip}>Action</Link>
+          <Link href="/mods" className={styles.quickChip}>Direct APKs</Link>
+          <Link href="/games/arcade" className={styles.quickChip}>Arcade</Link>
+          <Link href="/games/strategy" className={styles.quickChip}>Strategy</Link>
           <Link href="/apps/tools" className={styles.quickChip}>Tools</Link>
-          <Link href="/apps/file-managers" className={styles.quickChip}>XAPK Installer</Link>
+          <Link href="/apps/music-video" className={styles.quickChip}>Media</Link>
         </div>
 
         <div className={styles.trustStrip}>
           <span className={styles.trustItem}>
-            <ShieldCheck size={16} style={{ color: 'var(--accent-primary)' }} /> SHA-256 verified
+            <ShieldCheck size={16} style={{ color: 'var(--accent-primary)' }} /> Official sources
           </span>
           <span className={styles.trustItem}>
-            <Zap size={16} style={{ color: 'var(--accent-primary)' }} /> Global fast mirrors
+            <Zap size={16} style={{ color: 'var(--accent-primary)' }} /> Direct F-Droid APKs
           </span>
           <span className={styles.trustItem}>
-            <CheckCircle2 size={16} style={{ color: 'var(--accent-primary)' }} /> No root required
+            <CheckCircle2 size={16} style={{ color: 'var(--accent-primary)' }} /> Previous versions
           </span>
         </div>
       </div>
@@ -56,7 +56,7 @@ export function HeroSection() {
         <Link href="/mods" className={styles.bannerCard}>
           <Image
             src="/images/banners/hero-games.jpg"
-            alt="Explore MOD games and latest Android releases"
+            alt="Explore open-source Android APKs and games"
             fill
             priority
             sizes="(max-width: 959px) 100vw, 45vw"
@@ -65,8 +65,8 @@ export function HeroSection() {
           <div className={styles.bannerOverlay} />
           <div className={styles.bannerContent}>
             <div>
-              <div className={styles.bannerTitle}>Games &amp; MOD Catalog</div>
-              <p className={styles.bannerDesc}>17 genres · Offline hits, racing, action &amp; unlocked builds</p>
+              <div className={styles.bannerTitle}>Direct Open-Source APKs</div>
+              <p className={styles.bannerDesc}>Verified F-Droid releases · Emulators, privacy tools &amp; older builds</p>
             </div>
             <span className={styles.bannerArrow} aria-hidden="true">
               <ArrowRight size={18} />
@@ -77,7 +77,7 @@ export function HeroSection() {
         <Link href="/apps" className={styles.bannerCard}>
           <Image
             src="/images/banners/hero-apps.jpg"
-            alt="Browse essential Android apps, editors and utilities"
+            alt="Browse essential Android apps, browsers and utilities"
             fill
             priority
             sizes="(max-width: 959px) 100vw, 45vw"
@@ -87,7 +87,7 @@ export function HeroSection() {
           <div className={styles.bannerContent}>
             <div>
               <div className={styles.bannerTitle}>Essential Android Apps</div>
-              <p className={styles.bannerDesc}>16 categories · Video editors, VPNs, launchers &amp; file tools</p>
+              <p className={styles.bannerDesc}>Browsers, media players, note apps, maps &amp; file managers</p>
             </div>
             <span className={styles.bannerArrow} aria-hidden="true">
               <ArrowRight size={18} />

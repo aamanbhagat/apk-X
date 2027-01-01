@@ -16,7 +16,7 @@ export async function generateMetadata({
   const sp = await searchParams;
   return buildPageMetadata({
     title: sp.q ? `Search results for "${sp.q}"` : 'Search Android Games & Apps',
-    description: 'Search the APK-X archive of verified Android games, MOD APKs, and utility apps.',
+    description: 'Search the APK-X archive of open-source Android APKs, games, and official utility apps.',
     path: '/search',
     noIndex: true,
   });

@@ -12,7 +12,7 @@ export async function GET() {
     '## Key Sections',
     `- [Games Catalog](${SITE_CONFIG.url}/games): Verified Android games across 17 genres`,
     `- [Apps Catalog](${SITE_CONFIG.url}/apps): Productivity, media, security, and utility APKs`,
-    `- [MOD Hub](${SITE_CONFIG.url}/mods): Curated MOD games and unlocked Android apps`,
+    `- [Direct Open-Source APKs](${SITE_CONFIG.url}/mods): Verified open-source F-Droid Android APK downloads`,
     `- [Installation Guides](${SITE_CONFIG.url}/guides): APK, XAPK, OBB, and architecture tutorials`,
     `- [Android News](${SITE_CONFIG.url}/news): Platform updates and seasonal game roundups`,
     `- [FAQ](${SITE_CONFIG.url}/faq): Answers on updates, safety, checksums, and non-root installs`,

@@ -153,6 +153,7 @@ export interface AppQueryParams {
   isMod?: boolean;
   isOffline?: boolean;
   isFeatured?: boolean;
+  hasOwnIcon?: boolean;
   sourceType?: SourceType;
   q?: string;
   sort?: 'updated' | 'rating' | 'popular' | 'new';

@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 import { SITE_CONFIG } from '@/lib/seo/config';
 
-export const alt = `${SITE_CONFIG.name} — Android Games, MOD APKs & Essential Apps`;
+export const alt = `${SITE_CONFIG.name} — Verified Open-Source APKs & Official Android Apps`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -52,19 +52,19 @@ export default async function OpenGraphImage() {
               letterSpacing: '-0.03em',
             }}
           >
-            Fast, Verified Android Games, MOD APKs & Apps
+            Verified Open-Source APKs & Official Android Apps
           </div>
           <div style={{ fontSize: 26, color: '#a7f3d0', lineHeight: 1.4 }}>
-            SHA-256 verified packages · Multi-mirror downloads · XAPK & OBB guides
+            Direct F-Droid downloads · Previous versions · Official Google Play links
           </div>
         </div>
 
         <div style={{ display: 'flex', gap: 28, fontSize: 20, color: '#d1fae5' }}>
-          <span>17 Game Genres</span>
+          <span>71 Real Apps & Games</span>
           <span>·</span>
-          <span>16 App Categories</span>
+          <span>Version Histories</span>
           <span>·</span>
-          <span>Updated Daily</span>
+          <span>Fast & Lightweight</span>
         </div>
       </div>
     ),

@@ -50,7 +50,7 @@ export const GAMES: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download PPSSPP 2.0.2 APK for Android (Official & Safe)",
+      "title": "PPSSPP 2.0.2 APK for Android",
       "description": "Download PPSSPP v2.0.2 (45.2 MB, arm64-v8a) official GNU General Public License v2.0 or later APK for Android 5.0+. PSP emulator",
       "keywords": [
         "PPSSPP APK",
@@ -243,7 +243,7 @@ export const GAMES: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download Dolphin Emulator 2612 APK for Android (Official & Safe)",
+      "title": "Dolphin Emulator 2612 APK for Android",
       "description": "Download Dolphin Emulator v2612 (21.3 MB, arm64-v8a) official GNU General Public License v2.0 or later APK for Android 7.0+. Nintendo console emulator",
       "keywords": [
         "Dolphin Emulator APK",
@@ -435,7 +435,7 @@ export const GAMES: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download RetroArch 1.22.2 APK for Android (Official & Safe)",
+      "title": "RetroArch 1.22.2 APK for Android",
       "description": "Download RetroArch v1.22.2 (29.5 MB, arm64-v8a) official GNU General Public License v3.0 only APK for Android 4.1+. Retro games and emulators on your device!",
       "keywords": [
         "RetroArch APK",
@@ -626,7 +626,7 @@ export const GAMES: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download Mindustry 8-fdroid-160.9 APK for Android (Official & Safe)",
+      "title": "Mindustry 8 APK for Android",
       "description": "Download Mindustry v8-fdroid-160.9 (74.6 MB, arm64-v8a) official GNU General Public License v3.0 or later APK for Android 5.0+. An open-ended factory management",
       "keywords": [
         "Mindustry APK",
@@ -817,7 +817,7 @@ export const GAMES: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download Shattered Pixel Dungeon 4.0.4 APK for Android (Official & Safe)",
+      "title": "Shattered Pixel Dungeon 4.0.4 APK for Android",
       "description": "Download Shattered Pixel Dungeon v4.0.4 (29.2 MB, arm64-v8a) official GNU General Public License v3.0 only APK for Android 5.0+. A roguelike dungeon crawler RPG",
       "keywords": [
         "Shattered Pixel Dungeon APK",
@@ -1010,7 +1010,7 @@ export const GAMES: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download SuperTuxKart 1.4 APK for Android (Official & Safe)",
+      "title": "SuperTuxKart 1.4 APK for Android",
       "description": "Download SuperTuxKart v1.4 (157.7 MB, arm64-v8a) official GNU General Public License v3.0 only APK for Android 4.1+. A 3D arcade racer with a variety of charact",
       "keywords": [
         "SuperTuxKart APK",
@@ -1172,7 +1172,7 @@ export const GAMES: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download Unciv 5.0.11 APK for Android (Official & Safe)",
+      "title": "Unciv 5.0.11 APK for Android",
       "description": "Download Unciv v5.0.11 (26.5 MB, arm64-v8a) official Mozilla Public License 2.0 APK for Android 5.0+. Open source 4X civilization-building game",
       "keywords": [
         "Unciv APK",
@@ -1363,7 +1363,7 @@ export const GAMES: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download OpenTTD 14.1.rev128 APK for Android (Official & Safe)",
+      "title": "OpenTTD 14.1 APK for Android",
       "description": "Download OpenTTD v14.1.rev128 (72.5 MB, arm64-v8a) official GNU Lesser General Public License v2.1 or later APK for Android 7.0+. A simulation game based on the",
       "keywords": [
         "OpenTTD APK",
@@ -1553,7 +1553,7 @@ export const GAMES: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download Andor's Trail 0.8.19 APK for Android (Official & Safe)",
+      "title": "Andor's Trail 0.8.19 APK for Android",
       "description": "Download Andor's Trail v0.8.19 (109.9 MB, universal) official GNU General Public License v2.0 only APK for Android 5.0+. Quest-driven RPG",
       "keywords": [
         "Andor's Trail APK",
@@ -1742,7 +1742,7 @@ export const GAMES: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download Open Sudoku 5.2.1 APK for Android (Official & Safe)",
+      "title": "Open Sudoku 5.2.1 APK for Android",
       "description": "Download Open Sudoku v5.2.1 (4.5 MB, arm64-v8a) official GNU General Public License v3.0 or later APK for Android 8.0+. Open Sudoku is an Open Source Sudoku gam",
       "keywords": [
         "Open Sudoku APK",
@@ -1930,7 +1930,7 @@ export const GAMES: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download Simple Solitaire Collection 3.13 APK for Android (Official & Safe)",
+      "title": "Simple Solitaire 3.13 APK for Android",
       "description": "Download Simple Solitaire Collection v3.13 (16.0 MB, universal) official GNU General Public License v3.0 or later APK for Android 3.0+. Solitaire game collectio",
       "keywords": [
         "Simple Solitaire Collection APK",
@@ -2123,7 +2123,7 @@ export const GAMES: AppEntry[] = [
       "official-apk"
     ],
     "seo": {
-      "title": "Download Tux Paint 0.9.35 APK for Android (Official & Safe)",
+      "title": "Tux Paint 0.9.35 APK for Android",
       "description": "Download Tux Paint v0.9.35 (146.2 MB, arm64-v8a) official GNU General Public License v2.0 or later APK for Android 5.0+. A drawing program for children.",
       "keywords": [
         "Tux Paint APK",
@@ -2311,7 +2311,7 @@ export const GAMES: AppEntry[] = [
       "google-play"
     ],
     "seo": {
-      "title": "Minecraft 1.21.51 for Android — Official Download & Version Info",
+      "title": "Minecraft 1.21.51 — Official Android Info",
       "description": "Get Minecraft v1.21.51 (com.mojang.minecraftpe) safely from the official Google Play Store. Check version history, features, compatibility, and FAQs on APK-X.",
       "keywords": [
         "Minecraft APK",
@@ -2467,7 +2467,7 @@ export const GAMES: AppEntry[] = [
       "google-play"
     ],
     "seo": {
-      "title": "Roblox 2.654.474 for Android — Official Download & Version Info",
+      "title": "Roblox 2.654.474 — Official Android Info",
       "description": "Get Roblox v2.654.474 (com.roblox.client) safely from the official Google Play Store. Check version history, features, compatibility, and FAQs on APK-X.",
       "keywords": [
         "Roblox APK",
@@ -2623,7 +2623,7 @@ export const GAMES: AppEntry[] = [
       "google-play"
     ],
     "seo": {
-      "title": "Subway Surfers 3.41.0 for Android — Official Download & Version Info",
+      "title": "Subway Surfers 3.41.0 — Official Android Info",
       "description": "Get Subway Surfers v3.41.0 (com.kiloo.subwaysurf) safely from the official Google Play Store. Check version history, features, compatibility, and FAQs on APK-X.",
       "keywords": [
         "Subway Surfers APK",
@@ -2778,7 +2778,7 @@ export const GAMES: AppEntry[] = [
       "google-play"
     ],
     "seo": {
-      "title": "Clash of Clans 16.654.16 for Android — Official Download & Version Info",
+      "title": "Clash of Clans 16.654.16 — Official Android Info",
       "description": "Get Clash of Clans v16.654.16 (com.supercell.clashofclans) safely from the official Google Play Store. Check version history, features, compatibility, and FAQs ",
       "keywords": [
         "Clash of Clans APK",
@@ -2934,7 +2934,7 @@ export const GAMES: AppEntry[] = [
       "google-play"
     ],
     "seo": {
-      "title": "Clash Royale 9.277.7 for Android — Official Download & Version Info",
+      "title": "Clash Royale 9.277.7 — Official Android Info",
       "description": "Get Clash Royale v9.277.7 (com.supercell.clashroyale) safely from the official Google Play Store. Check version history, features, compatibility, and FAQs on AP",
       "keywords": [
         "Clash Royale APK",
@@ -3090,7 +3090,7 @@ export const GAMES: AppEntry[] = [
       "google-play"
     ],
     "seo": {
-      "title": "Brawl Stars 59.197 for Android — Official Download & Version Info",
+      "title": "Brawl Stars 59.197 — Official Android Info",
       "description": "Get Brawl Stars v59.197 (com.supercell.brawlstars) safely from the official Google Play Store. Check version history, features, compatibility, and FAQs on APK-X",
       "keywords": [
         "Brawl Stars APK",
@@ -3246,7 +3246,7 @@ export const GAMES: AppEntry[] = [
       "google-play"
     ],
     "seo": {
-      "title": "Free Fire MAX 2.108.1 for Android — Official Download & Version Info",
+      "title": "Free Fire MAX 2.108.1 — Official Android Info",
       "description": "Get Free Fire MAX v2.108.1 (com.dts.freefiremax) safely from the official Google Play Store. Check version history, features, compatibility, and FAQs on APK-X.",
       "keywords": [
         "Free Fire MAX APK",
@@ -3402,7 +3402,7 @@ export const GAMES: AppEntry[] = [
       "google-play"
     ],
     "seo": {
-      "title": "Pokemon GO 0.345.0 for Android — Official Download & Version Info",
+      "title": "Pokemon GO 0.345.0 — Official Android Info",
       "description": "Get Pokemon GO v0.345.0 (com.nianticlabs.pokemongo) safely from the official Google Play Store. Check version history, features, compatibility, and FAQs on APK-",
       "keywords": [
         "Pokemon GO APK",
@@ -3557,7 +3557,7 @@ export const GAMES: AppEntry[] = [
       "google-play"
     ],
     "seo": {
-      "title": "Candy Crush Saga 1.294.0 for Android — Official Download & Version Info",
+      "title": "Candy Crush Saga 1.294.0 — Official Android Info",
       "description": "Get Candy Crush Saga v1.294.0 (com.king.candycrushsaga) safely from the official Google Play Store. Check version history, features, compatibility, and FAQs on ",
       "keywords": [
         "Candy Crush Saga APK",
@@ -3713,7 +3713,7 @@ export const GAMES: AppEntry[] = [
       "google-play"
     ],
     "seo": {
-      "title": "Asphalt Legends Unite 40.1.0 for Android — Official Download & Version Info",
+      "title": "Asphalt Legends Unite 40.1.0 for Android",
       "description": "Get Asphalt Legends Unite v40.1.0 (com.gameloft.android.ANMP.GloftA9HM) safely from the official Google Play Store. Check version history, features, compatibili",
       "keywords": [
         "Asphalt Legends Unite APK",

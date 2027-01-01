@@ -212,7 +212,7 @@ export function HeaderClient({ gameCategories, appCategories }: HeaderClientProp
               <Link href="/" className={styles.drawerLink}>Home</Link>
               <Link href="/games" className={styles.drawerLink}>All Games</Link>
               <Link href="/apps" className={styles.drawerLink}>All Apps</Link>
-              <Link href="/mods" className={styles.drawerLink}>MOD Hub</Link>
+              <Link href="/mods" className={styles.drawerLink}>Direct APKs</Link>
               <Link href="/updates" className={styles.drawerLink}>Latest Updates</Link>
               <Link href="/collections" className={styles.drawerLink}>Collections</Link>
               <Link href="/saved" className={styles.drawerLink}>Saved Watchlist</Link>

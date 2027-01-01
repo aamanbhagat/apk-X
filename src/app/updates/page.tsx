@@ -14,7 +14,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = buildPageMetadata({
   title: 'Latest APK Updates & Release Changelog',
   description:
-    'Track every newly updated Android game, MOD APK, and app version with release notes, file sizes, format, and direct mirror access.',
+    'Track every newly updated Android game, open-source APK, and official app version with release notes, file sizes, and direct download access.',
   path: '/updates',
 });
 
@@ -39,7 +39,7 @@ export default async function UpdatesPage() {
           </span>
         </div>
         <p>
-          Every recent Android game, MOD release, and utility update — sorted chronologically with
+          Every recent Android game, open-source APK, and app update — sorted chronologically with
           changelogs, version numbers, and direct download links.
         </p>
       </header>
