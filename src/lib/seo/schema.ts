@@ -51,7 +51,24 @@ export function buildBreadcrumbJsonLd(items: BreadcrumbItem[]) {
 
 export function buildAppJsonLd(app: AppEntry, categoryName: string, developerName: string) {
   const isGame = app.kind === 'game';
+  const isPc = app.kind === 'pc';
   const url = `${SITE_CONFIG.url}/${app.kind}/${app.slug}`;
+  const osLabel = isPc
+    ? app.platforms?.join(', ') || 'Windows, macOS, Linux'
+    : `Android ${app.latestVersion.minAndroid}+`;
+  const appCat = isGame
+    ? 'GameApplication'
+    : isPc
+      ? app.categorySlug === 'pc-dev'
+        ? 'DeveloperApplication'
+        : app.categorySlug === 'pc-media'
+          ? 'MultimediaApplication'
+          : app.categorySlug === 'pc-graphics'
+            ? 'DesignApplication'
+            : app.categorySlug === 'pc-browsers'
+              ? 'BrowserApplication'
+              : 'UtilitiesApplication'
+      : 'UtilitiesApplication';
 
   return {
     '@context': 'https://schema.org',
@@ -60,8 +77,8 @@ export function buildAppJsonLd(app: AppEntry, categoryName: string, developerNam
     url,
     description: app.seo.description || app.shortDescription,
     image: `${SITE_CONFIG.url}${app.iconUrl}`,
-    operatingSystem: `Android ${app.latestVersion.minAndroid}+`,
-    applicationCategory: isGame ? 'GameApplication' : 'UtilitiesApplication',
+    operatingSystem: osLabel,
+    applicationCategory: appCat,
     applicationSubCategory: categoryName,
     softwareVersion: app.latestVersion.version,
     fileSize: app.latestVersion.sizeLabel,

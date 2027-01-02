@@ -1,6 +1,6 @@
 'use client';
 
-import { Flame, Gamepad2, Home, LayoutGrid, RefreshCw } from 'lucide-react';
+import { Gamepad2, Home, LayoutGrid, Monitor, RefreshCw } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import styles from './MobileBottomNav.module.css';
@@ -19,7 +19,12 @@ const NAV_ITEMS = [
     icon: LayoutGrid,
     match: (p: string) => p.startsWith('/apps') || p.startsWith('/app/'),
   },
-  { href: '/mods', label: 'APKs', icon: Flame, match: (p: string) => p.startsWith('/mods') },
+  {
+    href: '/pc-apps',
+    label: 'PC',
+    icon: Monitor,
+    match: (p: string) => p.startsWith('/pc-apps') || p.startsWith('/pc/'),
+  },
   {
     href: '/updates',
     label: 'Updates',

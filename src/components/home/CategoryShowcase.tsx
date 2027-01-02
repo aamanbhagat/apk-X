@@ -23,7 +23,7 @@ export function CategoryShowcase({ buckets }: CategoryShowcaseProps) {
               <span className={styles.bucketCount}>{category.baseCatalogCount}</span>
             </h3>
             <Link
-              href={`/${category.kind === 'game' ? 'games' : 'apps'}/${category.slug}`}
+              href={`/${category.kind === 'game' ? 'games' : category.kind === 'pc' ? 'pc-apps' : 'apps'}/${category.slug}`}
               className={styles.bucketMore}
             >
               More →

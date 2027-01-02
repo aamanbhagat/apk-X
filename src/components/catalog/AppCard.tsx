@@ -45,7 +45,7 @@ export function AppCard({ app, variant = 'default', priority = false }: AppCardP
         <div className={`app-icon-frame ${styles.iconWrap}`}>
           <Image
             src={app.iconUrl}
-            alt={`${app.title} Android icon`}
+            alt={`${app.title} ${app.kind === 'pc' ? 'PC' : 'Android'} icon`}
             width={76}
             height={76}
             priority={priority}
@@ -55,6 +55,8 @@ export function AppCard({ app, variant = 'default', priority = false }: AppCardP
         </div>
         {app.isMod ? (
           <span className="badge badge-mod">MOD</span>
+        ) : app.kind === 'pc' ? (
+          <span className="badge badge-verified">PC</span>
         ) : app.sourceType === 'opensource-apk' ? (
           <span className="badge badge-accent">APK</span>
         ) : (

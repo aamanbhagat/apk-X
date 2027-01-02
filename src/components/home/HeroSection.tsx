@@ -7,22 +7,22 @@ export function HeroSection() {
   return (
     <section className={styles.hero} aria-label="Featured catalog">
       <div className={styles.intro}>
-        <h1 className={styles.title}>Android games &amp; apps, verified and fast.</h1>
+        <h1 className={styles.title}>Android games, apps &amp; PC software.</h1>
         <p className={styles.subtitle}>
-          Explore direct open-source F-Droid APKs, previous versions, and official Google Play
-          listings with zero clutter and transparent specs.
+          Explore direct open-source F-Droid APKs, official Google Play listings, and free
+          Windows, macOS &amp; Linux PC apps with previous versions.
         </p>
 
         <form action="/search" method="GET" className={styles.searchForm} role="search">
           <Search size={18} style={{ color: 'var(--text-muted)', flexShrink: 0 }} aria-hidden="true" />
           <label htmlFor="hero-search-input" className="sr-only">
-            Search Android games and apps
+            Search Android games, apps, and PC software
           </label>
           <input
             id="hero-search-input"
             name="q"
             type="search"
-            placeholder="Search games, apps, or emulators…"
+            placeholder="Search APKs, emulators, or PC apps…"
             className={styles.searchInput}
           />
           <button type="submit" className="btn btn-primary">
@@ -32,9 +32,9 @@ export function HeroSection() {
 
         <div className={styles.quickRow}>
           <span>Trending:</span>
+          <Link href="/pc-apps" className={styles.quickChip}>PC Apps</Link>
           <Link href="/mods" className={styles.quickChip}>Direct APKs</Link>
           <Link href="/games/arcade" className={styles.quickChip}>Arcade</Link>
-          <Link href="/games/strategy" className={styles.quickChip}>Strategy</Link>
           <Link href="/apps/tools" className={styles.quickChip}>Tools</Link>
           <Link href="/apps/music-video" className={styles.quickChip}>Media</Link>
         </div>

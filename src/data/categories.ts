@@ -303,4 +303,70 @@ export const APP_CATEGORIES: Category[] = [
   },
 ];
 
-export const ALL_CATEGORIES: Category[] = [...GAME_CATEGORIES, ...APP_CATEGORIES];
+export const PC_CATEGORIES: Category[] = [
+  {
+    slug: 'pc-dev',
+    name: 'Developer Tools',
+    kind: 'pc',
+    description: 'Code editors, Git clients, terminals, and essential developer tools for Windows, macOS, and Linux.',
+    seoTitle: 'Developer Tools for PC — Official Downloads',
+    iconName: 'Terminal',
+    baseCatalogCount: 3,
+  },
+  {
+    slug: 'pc-media',
+    name: 'Media & Video',
+    kind: 'pc',
+    description: 'Media players, live streaming studios, audio editors, and video converters for PC.',
+    seoTitle: 'Media & Video PC Software — Free Downloads',
+    iconName: 'PlayCircle',
+    baseCatalogCount: 4,
+  },
+  {
+    slug: 'pc-graphics',
+    name: 'Graphics & 3D',
+    kind: 'pc',
+    description: 'Free 3D modeling, photo editing, digital painting, and vector design suites for desktop.',
+    seoTitle: 'Graphics & 3D Software for PC — Free Downloads',
+    iconName: 'Palette',
+    baseCatalogCount: 4,
+  },
+  {
+    slug: 'pc-browsers',
+    name: 'Browsers',
+    kind: 'pc',
+    description: 'Fast, privacy-first web browsers for Windows, macOS, and Linux desktops.',
+    seoTitle: 'Best Free Web Browsers for PC — Downloads',
+    iconName: 'Globe',
+    baseCatalogCount: 2,
+  },
+  {
+    slug: 'pc-utilities',
+    name: 'Utilities',
+    kind: 'pc',
+    description: 'File archivers, screenshot tools, power-user utilities, and LAN file sharing for PC.',
+    seoTitle: 'Essential PC Utilities — Free Official Downloads',
+    iconName: 'Wrench',
+    baseCatalogCount: 4,
+  },
+  {
+    slug: 'pc-office',
+    name: 'Office & Notes',
+    kind: 'pc',
+    description: 'Open-source office suites, password managers, and Markdown note apps for desktop.',
+    seoTitle: 'Office & Note Apps for PC — Free Downloads',
+    iconName: 'FileText',
+    baseCatalogCount: 3,
+  },
+  {
+    slug: 'pc-communication',
+    name: 'Communication',
+    kind: 'pc',
+    description: 'Fast desktop messaging, voice, and community chat clients for Windows, macOS, and Linux.',
+    seoTitle: 'Communication Apps for PC — Official Downloads',
+    iconName: 'MessageSquare',
+    baseCatalogCount: 2,
+  },
+];
+
+export const ALL_CATEGORIES: Category[] = [...GAME_CATEGORIES, ...APP_CATEGORIES, ...PC_CATEGORIES];

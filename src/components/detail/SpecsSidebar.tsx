@@ -13,6 +13,8 @@ interface SpecsSidebarProps {
 export function SpecsSidebar({ app, categoryName, developerName }: SpecsSidebarProps) {
   const { latestVersion: v, securityScan } = app;
   const isOfficialStore = app.sourceType === 'official-store';
+  const isPc = app.kind === 'pc';
+  const catBasePath = app.kind === 'game' ? 'games' : isPc ? 'pc-apps' : 'apps';
 
   return (
     <aside className={styles.sidebar} aria-label="Package specifications and download">
@@ -23,7 +25,11 @@ export function SpecsSidebar({ app, categoryName, developerName }: SpecsSidebarP
           className={`btn btn-primary btn-lg ${styles.ctaBtn}`}
         >
           {isOfficialStore ? <ExternalLink size={18} /> : <Download size={18} />}
-          {isOfficialStore ? 'Get on Play Store' : `Download (${v.sizeLabel})`}
+          {isOfficialStore
+            ? 'Get on Play Store'
+            : isPc && v.sizeBytes === 0
+              ? 'Get Official Installer'
+              : `Download (${v.sizeLabel})`}
         </Link>
 
         <div className={styles.safety}>
@@ -38,7 +44,7 @@ export function SpecsSidebar({ app, categoryName, developerName }: SpecsSidebarP
             <dd className={`${styles.specVal} mono`}>v{v.version}</dd>
           </div>
           <div className={styles.specRow}>
-            <dt className={styles.specKey}>Package</dt>
+            <dt className={styles.specKey}>{isPc ? 'Identifier' : 'Package'}</dt>
             <dd className={`${styles.specVal} mono`} style={{ fontSize: '0.76rem' }}>
               {app.packageName}
             </dd>
@@ -46,7 +52,13 @@ export function SpecsSidebar({ app, categoryName, developerName }: SpecsSidebarP
           <div className={styles.specRow}>
             <dt className={styles.specKey}>Source</dt>
             <dd className={styles.specVal}>
-              {isOfficialStore ? 'Google Play' : 'F-Droid Official'}
+              {isOfficialStore
+                ? 'Google Play'
+                : isPc
+                  ? app.sourceCodeUrl
+                    ? 'GitHub / Official'
+                    : 'Official Site'
+                  : 'F-Droid Official'}
             </dd>
           </div>
           <div className={styles.specRow}>
@@ -60,8 +72,10 @@ export function SpecsSidebar({ app, categoryName, developerName }: SpecsSidebarP
             <dd className={`${styles.specVal} mono`}>{v.sizeLabel}</dd>
           </div>
           <div className={styles.specRow}>
-            <dt className={styles.specKey}>Android</dt>
-            <dd className={`${styles.specVal} mono`}>{v.minAndroid}+</dd>
+            <dt className={styles.specKey}>{isPc ? 'Platforms' : 'Android'}</dt>
+            <dd className={`${styles.specVal} mono`}>
+              {isPc ? app.platforms?.join(', ') || v.minAndroid : `${v.minAndroid}+`}
+            </dd>
           </div>
           <div className={styles.specRow}>
             <dt className={styles.specKey}>Architecture</dt>
@@ -71,7 +85,7 @@ export function SpecsSidebar({ app, categoryName, developerName }: SpecsSidebarP
             <dt className={styles.specKey}>Category</dt>
             <dd className={styles.specVal}>
               <Link
-                href={`/${app.kind === 'game' ? 'games' : 'apps'}/${app.categorySlug}`}
+                href={`/${catBasePath}/${app.categorySlug}`}
                 style={{ color: 'var(--accent-text)' }}
               >
                 {categoryName}
@@ -91,7 +105,7 @@ export function SpecsSidebar({ app, categoryName, developerName }: SpecsSidebarP
             <dd className={styles.specVal}>{formatDate(app.updatedAt)}</dd>
           </div>
           <div className={styles.specRow}>
-            <dt className={styles.specKey}>Installs</dt>
+            <dt className={styles.specKey}>Users</dt>
             <dd className={styles.specVal}>{app.installsLabel}</dd>
           </div>
           <div className={styles.specRow}>
@@ -113,10 +127,12 @@ export function SpecsSidebar({ app, categoryName, developerName }: SpecsSidebarP
         </a>
       )}
 
-      <Link href="/guides/how-to-install-apk-xapk-obb" className={styles.helpLink}>
-        <span>How to install APK files</span>
-        <ArrowRight size={15} />
-      </Link>
+      {!isPc && (
+        <Link href="/guides/how-to-install-apk-xapk-obb" className={styles.helpLink}>
+          <span>How to install APK files</span>
+          <ArrowRight size={15} />
+        </Link>
+      )}
     </aside>
   );
 }

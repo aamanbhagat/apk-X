@@ -20,6 +20,15 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
     filter: (e) => e.sourceType === 'opensource-apk',
   },
   {
+    slug: 'best-free-pc-software',
+    title: 'Best Free PC Software',
+    seoTitle: 'Best Free PC Software — Official Downloads',
+    description:
+      'Essential Windows, macOS, and Linux apps — VS Code, VLC, OBS Studio, Blender, 7-Zip, Notepad++, Firefox, and more — linked straight to official releases.',
+    badge: 'PC Apps',
+    filter: (e) => e.kind === 'pc',
+  },
+  {
     slug: 'official-play-store-favorites',
     title: 'Most Popular Android Apps & Games',
     seoTitle: 'Top Popular Android Apps & Games (Official Store Links)',

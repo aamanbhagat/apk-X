@@ -17,6 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_CONFIG.url}`, lastModified: now, changeFrequency: 'daily', priority: 1.0 },
     { url: `${SITE_CONFIG.url}/games`, lastModified: now, changeFrequency: 'daily', priority: 0.95 },
     { url: `${SITE_CONFIG.url}/apps`, lastModified: now, changeFrequency: 'daily', priority: 0.95 },
+    { url: `${SITE_CONFIG.url}/pc-apps`, lastModified: now, changeFrequency: 'daily', priority: 0.95 },
     { url: `${SITE_CONFIG.url}/mods`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
     { url: `${SITE_CONFIG.url}/updates`, lastModified: now, changeFrequency: 'daily', priority: 0.85 },
     { url: `${SITE_CONFIG.url}/collections`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
@@ -40,7 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const categoryRoutes: MetadataRoute.Sitemap = categories
     .filter((cat) => cat.count > 0)
     .map((cat) => ({
-      url: `${SITE_CONFIG.url}/${cat.kind === 'game' ? 'games' : 'apps'}/${cat.slug}`,
+      url: `${SITE_CONFIG.url}/${cat.kind === 'game' ? 'games' : cat.kind === 'pc' ? 'pc-apps' : 'apps'}/${cat.slug}`,
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.85,

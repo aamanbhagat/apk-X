@@ -32,8 +32,9 @@ export async function AppDetailView({ app }: AppDetailViewProps) {
 
   const categoryName = category?.name ?? slugToLabel(app.categorySlug);
   const developerName = developer?.name ?? slugToLabel(app.developerSlug);
-  const sectionPath = app.kind === 'game' ? '/games' : '/apps';
-  const sectionLabel = app.kind === 'game' ? 'Games' : 'Apps';
+  const isPc = app.kind === 'pc';
+  const sectionPath = app.kind === 'game' ? '/games' : isPc ? '/pc-apps' : '/apps';
+  const sectionLabel = app.kind === 'game' ? 'Games' : isPc ? 'PC Apps' : 'Apps';
   const isSvg = app.iconUrl.endsWith('.svg');
 
   const breadcrumbs = [
@@ -52,7 +53,7 @@ export async function AppDetailView({ app }: AppDetailViewProps) {
             answer: `Download the latest ${app.latestVersion.format} release and install it over the existing version without uninstalling first.`,
           },
           {
-            question: `Is ${app.title} safe to install on Android?`,
+            question: `Is ${app.title} safe to install on ${isPc ? 'PC' : 'Android'}?`,
             answer: `This listing is sourced directly from ${app.securityScan.sourceLabel} with authentic publisher signing and zero repackaging.`,
           },
         ];
@@ -92,6 +93,10 @@ export async function AppDetailView({ app }: AppDetailViewProps) {
                 <div className={styles.badgeRow}>
                   {app.sourceType === 'opensource-apk' ? (
                     <span className="badge badge-accent">Open Source APK</span>
+                  ) : app.sourceType === 'opensource-pc' ? (
+                    <span className="badge badge-accent">Open Source PC</span>
+                  ) : app.sourceType === 'official-pc' ? (
+                    <span className="badge badge-verified">Official PC App</span>
                   ) : (
                     <span className="badge badge-verified">Official Play Store</span>
                   )}
@@ -118,10 +123,16 @@ export async function AppDetailView({ app }: AppDetailViewProps) {
                 <Download size={18} />
                 {app.sourceType === 'official-store'
                   ? 'Get on Google Play'
-                  : `Download APK (${app.latestVersion.sizeLabel})`}
+                  : isPc
+                    ? app.latestVersion.sizeBytes > 0
+                      ? `Download for PC (${app.latestVersion.sizeLabel})`
+                      : 'Download Official PC Installer'
+                    : `Download APK (${app.latestVersion.sizeLabel})`}
               </Link>
               <span className="mono" style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
-                Android {app.latestVersion.minAndroid}+ · {app.latestVersion.architecture}
+                {isPc
+                  ? `${app.platforms?.join(' / ') || 'Windows / macOS / Linux'} · ${app.latestVersion.format}`
+                  : `Android ${app.latestVersion.minAndroid}+ · ${app.latestVersion.architecture}`}
               </span>
             </div>
 

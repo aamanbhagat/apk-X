@@ -6,11 +6,12 @@ import QRCode from 'qrcode';
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/components/providers/FirebaseProvider';
 import { db, handleFirestoreError, OperationType } from '@/lib/firebase/client';
+import type { AppKind } from '@/types/catalog';
 import styles from './ShareAndQrActions.module.css';
 
 interface ShareAndQrActionsProps {
   slug: string;
-  kind: 'game' | 'app';
+  kind: AppKind;
   title: string;
   version: string;
   iconUrl: string;
@@ -45,7 +46,7 @@ export function ShareAndQrActions({
     return () => {
       active = false;
     };
-  }, [user, slug]);
+  }, [user, slug, kind]);
 
   const handleCopyLink = async () => {
     try {
@@ -139,17 +140,19 @@ export function ShareAndQrActions({
           <QrCode size={15} /> Scan QR
         </button>
 
-        <button
-          id="bookmark-app-btn"
-          type="button"
-          disabled={saving}
-          onClick={handleToggleBookmark}
-          className={`${styles.actionBtn} ${saved ? styles.bookmarked : ''}`}
-          aria-pressed={saved}
-        >
-          {saved ? <BookmarkCheck size={15} /> : <Bookmark size={15} />}
-          {saved ? 'Saved' : 'Save'}
-        </button>
+        {kind !== 'pc' && (
+          <button
+            id="bookmark-app-btn"
+            type="button"
+            disabled={saving}
+            onClick={handleToggleBookmark}
+            className={`${styles.actionBtn} ${saved ? styles.bookmarked : ''}`}
+            aria-pressed={saved}
+          >
+            {saved ? <BookmarkCheck size={15} /> : <Bookmark size={15} />}
+            {saved ? 'Saved' : 'Save'}
+          </button>
+        )}
 
         <button type="button" onClick={handleCopyLink} className={styles.actionBtn}>
           {copied ? <Check size={15} /> : <Copy size={15} />}

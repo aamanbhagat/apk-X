@@ -19,10 +19,11 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default async function HomePage() {
-  const [latestGames, latestApps, posts, catArcade, catStrategy, catAdventure, catTools, catVideo, catInternet] =
+  const [latestGames, latestApps, latestPcApps, posts, catArcade, catStrategy, catAdventure, catTools, catVideo, catInternet] =
     await Promise.all([
       getApps({ kind: 'game', hasOwnIcon: true, sort: 'popular', limit: 200 }),
       getApps({ kind: 'app', hasOwnIcon: true, sort: 'popular', limit: 200 }),
+      getApps({ kind: 'pc', hasOwnIcon: true, sort: 'popular', limit: 200 }),
       getPosts(undefined, 3),
       getCategoryBySlug('arcade', 'game'),
       getCategoryBySlug('strategy', 'game'),
@@ -54,6 +55,7 @@ export default async function HomePage() {
     <div className="container page-stack">
       <JsonLd data={buildItemListJsonLd('Featured Android Games', latestGames.items)} />
       <JsonLd data={buildItemListJsonLd('Featured Android Apps', latestApps.items.slice(0, 20))} />
+      <JsonLd data={buildItemListJsonLd('Featured PC Software', latestPcApps.items)} />
 
       <HeroSection />
 
@@ -75,6 +77,16 @@ export default async function HomePage() {
           linkLabel="All apps"
         />
         <AppGrid apps={latestApps.items} />
+      </section>
+
+      <section aria-label="Featured PC software">
+        <SectionHeader
+          title="PC Apps & Software"
+          subtitle={`${latestPcApps.total} free Windows, macOS & Linux apps from official releases`}
+          href="/pc-apps"
+          linkLabel="All PC apps"
+        />
+        <AppGrid apps={latestPcApps.items} />
       </section>
 
       <section aria-label="Browse by popular category">

@@ -16,8 +16,8 @@ export function SiteFooter() {
               <span>{SITE_CONFIG.name}</span>
             </Link>
             <p className={styles.desc}>
-              A fast, curated Android archive featuring open-source F-Droid APKs, official Google
-              Play links, previous version histories, and clear install guides.
+              A fast, curated catalog of open-source Android APKs, official Google Play listings,
+              and free Windows/macOS/Linux PC software with version histories.
             </p>
           </div>
 
@@ -26,6 +26,7 @@ export function SiteFooter() {
             <ul className={styles.linkList}>
               <li><Link href="/games" className={styles.link}>All Android Games</Link></li>
               <li><Link href="/apps" className={styles.link}>All Android Apps</Link></li>
+              <li><Link href="/pc-apps" className={styles.link}>PC Apps &amp; Software</Link></li>
               <li><Link href="/mods" className={styles.link}>Direct Open-Source APKs</Link></li>
               <li><Link href="/updates" className={styles.link}>Latest Updates</Link></li>
               <li><Link href="/collections" className={styles.link}>Curated Collections</Link></li>

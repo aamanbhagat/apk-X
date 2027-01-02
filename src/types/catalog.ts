@@ -1,6 +1,6 @@
-export type AppKind = 'game' | 'app';
+export type AppKind = 'game' | 'app' | 'pc';
 
-export type SourceType = 'opensource-apk' | 'official-store';
+export type SourceType = 'opensource-apk' | 'official-store' | 'opensource-pc' | 'official-pc';
 
 export interface MirrorLink {
   id: string;
@@ -9,7 +9,7 @@ export interface MirrorLink {
   speed: 'fast' | 'standard';
   url: string;
   note?: string;
-  kind?: 'direct-apk' | 'google-drive' | 'official-store' | 'source';
+  kind?: 'direct-apk' | 'direct-installer' | 'google-drive' | 'official-store' | 'official-download' | 'source';
 }
 
 export interface AppVersion {
@@ -18,8 +18,8 @@ export interface AppVersion {
   sizeLabel: string;
   sizeBytes: number;
   minAndroid: string;
-  architecture: 'universal' | 'arm64-v8a' | 'armeabi-v7a';
-  format: 'APK' | 'XAPK' | 'APKS' | 'PLAY';
+  architecture: 'universal' | 'arm64-v8a' | 'armeabi-v7a' | 'x64' | 'x86' | 'arm64' | 'win-mac-linux';
+  format: 'APK' | 'XAPK' | 'APKS' | 'PLAY' | 'EXE' | 'MSI' | 'ZIP' | 'DMG' | 'APPIMAGE' | 'WEB';
   hasObb: boolean;
   releasedAt: string;
   changelog: string;
@@ -52,6 +52,7 @@ export interface AppEntry {
   slug: string;
   kind: AppKind;
   sourceType: SourceType;
+  platforms?: ('Windows' | 'macOS' | 'Linux')[];
   title: string;
   packageName: string;
   tagline: string;

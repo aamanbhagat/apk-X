@@ -448,5 +448,124 @@ export const DEVELOPERS: Developer[] = [
     "country": "Open Source",
     "website": "https://antennapod.org",
     "bio": "Open-source maintainers publishing AntennaPod podcast player."
+  },
+  {
+    "slug": "microsoft",
+    "name": "Microsoft",
+    "country": "Global",
+    "website": "https://code.visualstudio.com",
+    "bio": "Official publisher of Visual Studio Code for Windows, macOS, and Linux."
+  },
+  {
+    "slug": "obs-project",
+    "name": "OBS Project",
+    "country": "Open Source",
+    "website": "https://obsproject.com",
+    "bio": "Official publisher of OBS Studio for Windows, macOS, and Linux."
+  },
+  {
+    "slug": "blender-foundation",
+    "name": "Blender Foundation",
+    "country": "Open Source",
+    "website": "https://www.blender.org",
+    "bio": "Official publisher of Blender for Windows, macOS, and Linux."
+  },
+  {
+    "slug": "gimp-team",
+    "name": "GIMP Team",
+    "country": "Open Source",
+    "website": "https://www.gimp.org/",
+    "bio": "Official publisher of GIMP for Windows, macOS, and Linux."
+  },
+  {
+    "slug": "inkscape-project",
+    "name": "Inkscape Project",
+    "country": "Open Source",
+    "website": "https://inkscape.org",
+    "bio": "Official publisher of Inkscape for Windows, macOS, and Linux."
+  },
+  {
+    "slug": "krita-foundation",
+    "name": "Krita Foundation",
+    "country": "Open Source",
+    "website": "https://www.krita.org/",
+    "bio": "Official publisher of Krita for Windows, macOS, and Linux."
+  },
+  {
+    "slug": "handbrake-team",
+    "name": "HandBrake Team",
+    "country": "Open Source",
+    "website": "https://handbrake.fr/",
+    "bio": "Official publisher of HandBrake for Windows, macOS, and Linux."
+  },
+  {
+    "slug": "audacity-team",
+    "name": "Audacity Team",
+    "country": "Open Source",
+    "website": "https://www.audacityteam.org/",
+    "bio": "Official publisher of Audacity for Windows, macOS, and Linux."
+  },
+  {
+    "slug": "mozilla",
+    "name": "Mozilla",
+    "country": "Open Source",
+    "website": "https://www.mozilla.org/firefox/",
+    "bio": "Official publisher of Mozilla Firefox for Windows, macOS, and Linux."
+  },
+  {
+    "slug": "brave-software",
+    "name": "Brave Software",
+    "country": "Open Source",
+    "website": "https://brave.com",
+    "bio": "Official publisher of Brave Browser for Windows, macOS, and Linux."
+  },
+  {
+    "slug": "don-ho",
+    "name": "Don Ho",
+    "country": "Open Source",
+    "website": "https://notepad-plus-plus.org/downloads/",
+    "bio": "Official publisher of Notepad++ for Windows, macOS, and Linux."
+  },
+  {
+    "slug": "igor-pavlov",
+    "name": "Igor Pavlov",
+    "country": "Open Source",
+    "website": "https://www.7-zip.org/download.html",
+    "bio": "Official publisher of 7-Zip for Windows, macOS, and Linux."
+  },
+  {
+    "slug": "git-project",
+    "name": "Git Project",
+    "country": "Open Source",
+    "website": "https://git-scm.com/downloads/win",
+    "bio": "Official publisher of Git for Windows for Windows, macOS, and Linux."
+  },
+  {
+    "slug": "sharex-team",
+    "name": "ShareX Team",
+    "country": "Open Source",
+    "website": "https://getsharex.com/",
+    "bio": "Official publisher of ShareX for Windows, macOS, and Linux."
+  },
+  {
+    "slug": "the-document-foundation",
+    "name": "The Document Foundation",
+    "country": "Open Source",
+    "website": "http://www.libreoffice.org/discover/libreoffice/",
+    "bio": "Official publisher of LibreOffice for Windows, macOS, and Linux."
+  },
+  {
+    "slug": "keepassxc-team",
+    "name": "KeePassXC Team",
+    "country": "Open Source",
+    "website": "https://keepassxc.org",
+    "bio": "Official publisher of KeePassXC for Windows, macOS, and Linux."
+  },
+  {
+    "slug": "obsidian",
+    "name": "Obsidian",
+    "country": "Global",
+    "website": "https://obsidian.md/",
+    "bio": "Official publisher of Obsidian for Windows, macOS, and Linux."
   }
 ];

@@ -42,6 +42,7 @@ export function DownloadMirrorBox({
 
   const activeMirror = allMirrors.find((m) => m.id === selectedMirrorId) ?? allMirrors[0];
   const isOfficialStore = version.format === 'PLAY' || activeMirror?.kind === 'official-store';
+  const isPc = ['EXE', 'MSI', 'ZIP', 'DMG', 'APPIMAGE', 'WEB'].includes(version.format);
   const isExternalLink = Boolean(activeMirror?.url && /^https?:\/\//.test(activeMirror.url));
 
   const handleCopyHash = async () => {
@@ -58,10 +59,14 @@ export function DownloadMirrorBox({
   const buttonLabel = isOfficialStore
     ? 'Open Official Google Play Store'
     : activeMirror?.kind === 'google-drive'
-    ? `Download via Google Drive (${version.sizeLabel})`
-    : activeMirror?.kind === 'source'
-    ? 'Open Official Source & Release Page'
-    : `Download ${version.format} (${version.sizeLabel})`;
+      ? `Download via Google Drive (${version.sizeLabel})`
+      : activeMirror?.kind === 'official-download'
+        ? 'Open Official Download Page'
+        : activeMirror?.kind === 'source'
+          ? 'Open Official Source & Release Page'
+          : isPc && version.sizeBytes > 0
+            ? `Download ${version.format} (${version.sizeLabel})`
+            : `Download ${version.format} (${version.sizeLabel})`;
 
   return (
     <div className={styles.card}>
@@ -70,8 +75,8 @@ export function DownloadMirrorBox({
         <span>
           <strong>Verified release:</strong> <span className="mono">{packageName}</span> ·{' '}
           {version.format === 'PLAY' ? 'Google Play' : version.format} ·{' '}
-          <span className="mono">{version.architecture}</span> · Android {version.minAndroid}+
-          required.
+          <span className="mono">{version.architecture}</span> ·{' '}
+          {isPc ? version.minAndroid : `Android ${version.minAndroid}+ required.`}
         </span>
       </div>
 
@@ -102,11 +107,11 @@ export function DownloadMirrorBox({
                   {mirror.speed === 'fast' && <Zap size={11} />}
                   {mirror.kind === 'google-drive'
                     ? 'Drive'
-                    : mirror.kind === 'official-store'
-                    ? 'Official'
-                    : mirror.speed === 'fast'
-                    ? 'Direct'
-                    : 'Upstream'}
+                    : mirror.kind === 'official-store' || mirror.kind === 'official-download'
+                      ? 'Official'
+                      : mirror.speed === 'fast'
+                        ? 'Direct'
+                        : 'Upstream'}
                 </span>
               </button>
             );
@@ -123,7 +128,7 @@ export function DownloadMirrorBox({
             rel="noopener noreferrer"
             className="btn btn-primary btn-lg"
           >
-            {isOfficialStore || activeMirror.kind === 'source' ? (
+            {isOfficialStore || activeMirror.kind === 'source' || activeMirror.kind === 'official-download' ? (
               <ExternalLink size={18} />
             ) : (
               <Download size={18} />
@@ -134,7 +139,12 @@ export function DownloadMirrorBox({
           <span className="badge badge-neutral">Link unavailable</span>
         )}
         <span style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
-          {isOfficialStore ? 'Official signature · Play Protect' : 'Direct link · No signup · No root'} ·{' '}
+          {isOfficialStore
+            ? 'Official signature · Play Protect'
+            : isPc
+              ? 'Official publisher link · Zero bundled ads'
+              : 'Direct link · No signup · No root'}{' '}
+          ·{' '}
           <a href="/feedback" style={{ color: 'var(--accent-text)', textDecoration: 'underline' }}>
             Report broken link
           </a>
@@ -187,7 +197,7 @@ export function DownloadMirrorBox({
               onClick={() => setInstallTab('apk')}
               className={`${styles.tabBtn} ${installTab === 'apk' ? styles.tabActive : ''}`}
             >
-              Standard APK
+              {isPc ? 'Desktop Install Guide' : 'Standard APK'}
             </button>
             <button
               type="button"
@@ -200,7 +210,20 @@ export function DownloadMirrorBox({
             </button>
           </div>
 
-          {installTab === 'apk' ? (
+          {isPc ? (
+            installTab === 'apk' ? (
+              <ol className={styles.tabBody} style={{ marginTop: 12 }}>
+                <li>Download the official installer from the mirror above (Windows x64 <code className="mono">.{version.format.toLowerCase()}</code> or official macOS/Linux build).</li>
+                <li>Run the installer and follow the setup prompts. Verify the publisher signature when prompted by Windows SmartScreen.</li>
+                <li>Launch {title} from your Start menu, Applications folder, or launcher.</li>
+              </ol>
+            ) : (
+              <ol className={styles.tabBody} style={{ marginTop: 12 }}>
+                <li>To update, run the newer installer directly over your existing installation to keep settings and user data intact.</li>
+                <li>To roll back to a previous release, pick an older version on the download page and check the GitHub Releases page for matching checksums.</li>
+              </ol>
+            )
+          ) : installTab === 'apk' ? (
             <ol className={styles.tabBody} style={{ marginTop: 12 }}>
               <li>Tap the downloaded <code className="mono">.apk</code> file from your browser notification or Downloads folder.</li>
               <li>If prompted, allow <strong>Install unknown apps</strong> for your browser or file manager.</li>

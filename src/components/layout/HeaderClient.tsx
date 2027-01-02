@@ -11,11 +11,12 @@ import styles from './SiteHeader.module.css';
 interface HeaderClientProps {
   gameCategories: Category[];
   appCategories: Category[];
+  pcCategories: Category[];
 }
 
-export function HeaderClient({ gameCategories, appCategories }: HeaderClientProps) {
+export function HeaderClient({ gameCategories, appCategories, pcCategories }: HeaderClientProps) {
   const pathname = usePathname();
-  const [openMenu, setOpenMenu] = useState<'games' | 'apps' | null>(null);
+  const [openMenu, setOpenMenu] = useState<'games' | 'apps' | 'pc' | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
@@ -121,6 +122,38 @@ export function HeaderClient({ gameCategories, appCategories }: HeaderClientProp
               )}
             </div>
 
+            <div
+              className={styles.navItemWrap}
+              onMouseEnter={() => setOpenMenu('pc')}
+              onMouseLeave={() => setOpenMenu(null)}
+            >
+              <Link
+                href="/pc-apps"
+                className={`${styles.navLink} ${pathname.startsWith('/pc-apps') || pathname.startsWith('/pc/') ? styles.navLinkActive : ''}`}
+                aria-expanded={openMenu === 'pc'}
+              >
+                PC Apps <ChevronDown size={14} />
+              </Link>
+              {openMenu === 'pc' && (
+                <div className={styles.megaMenu}>
+                  <div className={styles.megaHeader}>
+                    <span>PC Software</span>
+                    <Link href="/pc-apps" className={styles.megaAllLink}>
+                      Browse all PC apps →
+                    </Link>
+                  </div>
+                  <div className={styles.megaGrid}>
+                    {pcCategories.map((cat) => (
+                      <Link key={cat.slug} href={`/pc-apps/${cat.slug}`} className={styles.megaLink}>
+                        <span>{cat.name}</span>
+                        <span className={styles.megaCount}>{cat.baseCatalogCount}</span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
             <Link
               href="/mods"
               className={`${styles.navLink} ${pathname === '/mods' ? styles.navLinkActive : ''}`}
@@ -212,6 +245,7 @@ export function HeaderClient({ gameCategories, appCategories }: HeaderClientProp
               <Link href="/" className={styles.drawerLink}>Home</Link>
               <Link href="/games" className={styles.drawerLink}>All Games</Link>
               <Link href="/apps" className={styles.drawerLink}>All Apps</Link>
+              <Link href="/pc-apps" className={styles.drawerLink}>PC Apps</Link>
               <Link href="/mods" className={styles.drawerLink}>Direct APKs</Link>
               <Link href="/updates" className={styles.drawerLink}>Latest Updates</Link>
               <Link href="/collections" className={styles.drawerLink}>Collections</Link>

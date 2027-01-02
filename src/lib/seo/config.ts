@@ -1,8 +1,8 @@
 export const SITE_CONFIG = {
   name: 'APK-X',
-  tagline: 'Verified Open-Source APKs & Official Android Apps',
+  tagline: 'Verified Android APKs, Official Apps & PC Software',
   description:
-    'Browse real Android games and apps with direct open-source F-Droid APK downloads, previous version histories, official Google Play links, and install guides.',
+    'Browse real Android games, open-source F-Droid APKs, official Google Play apps, and free Windows/macOS/Linux PC software with previous version histories.',
   url: (
     process.env.NEXT_PUBLIC_SITE_URL || 'https://apk-x-store.cloud.run'
   ).replace(/\/$/, ''),

@@ -40,9 +40,13 @@ export default async function DownloadPage({
   const selectedVersion =
     (sp.v ? app.previousVersions.find((pv) => pv.version === sp.v) : undefined) ?? app.latestVersion;
 
+  const isPc = app.kind === 'pc';
   const breadcrumbs = [
     { name: 'Home', path: '/' },
-    { name: app.kind === 'game' ? 'Games' : 'Apps', path: app.kind === 'game' ? '/games' : '/apps' },
+    {
+      name: app.kind === 'game' ? 'Games' : isPc ? 'PC Apps' : 'Apps',
+      path: app.kind === 'game' ? '/games' : isPc ? '/pc-apps' : '/apps',
+    },
     { name: app.title, path: `/${app.kind}/${app.slug}` },
     { name: `Download v${selectedVersion.version}`, path: `/download/${app.slug}` },
   ];

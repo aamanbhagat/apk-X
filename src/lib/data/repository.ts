@@ -1,8 +1,9 @@
 import { APPS } from '@/data/apps';
-import { ALL_CATEGORIES, APP_CATEGORIES, GAME_CATEGORIES } from '@/data/categories';
+import { ALL_CATEGORIES, APP_CATEGORIES, GAME_CATEGORIES, PC_CATEGORIES } from '@/data/categories';
 import { DEVELOPERS } from '@/data/developers';
 import { EDITORIAL_POSTS, GLOBAL_FAQS } from '@/data/editorial';
 import { GAMES } from '@/data/games';
+import { PC_APPS } from '@/data/pc-apps';
 import type {
   AppEntry,
   AppFaq,
@@ -22,7 +23,7 @@ import type {
  * Phase 2 can swap these async functions to Firestore / Postgres with zero UI changes.
  */
 
-const ALL_ENTRIES: AppEntry[] = [...GAMES, ...APPS];
+const ALL_ENTRIES: AppEntry[] = [...GAMES, ...APPS, ...PC_APPS];
 
 function sortEntries(items: AppEntry[], sort: AppQueryParams['sort'] = 'updated'): AppEntry[] {
   const copy = [...items];
@@ -146,6 +147,7 @@ export async function getRelatedApps(entry: AppEntry, limit = 6): Promise<AppEnt
 export async function getCategories(kind?: AppKind): Promise<Category[]> {
   if (kind === 'game') return GAME_CATEGORIES;
   if (kind === 'app') return APP_CATEGORIES;
+  if (kind === 'pc') return PC_CATEGORIES;
   return ALL_CATEGORIES;
 }
 

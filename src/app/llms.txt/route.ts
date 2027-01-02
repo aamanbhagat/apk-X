@@ -12,6 +12,7 @@ export async function GET() {
     '## Key Sections',
     `- [Games Catalog](${SITE_CONFIG.url}/games): Verified Android games across 17 genres`,
     `- [Apps Catalog](${SITE_CONFIG.url}/apps): Productivity, media, security, and utility APKs`,
+    `- [PC Apps & Software](${SITE_CONFIG.url}/pc-apps): Free Windows, macOS & Linux apps from official releases`,
     `- [Direct Open-Source APKs](${SITE_CONFIG.url}/mods): Verified open-source F-Droid Android APK downloads`,
     `- [Installation Guides](${SITE_CONFIG.url}/guides): APK, XAPK, OBB, and architecture tutorials`,
     `- [Android News](${SITE_CONFIG.url}/news): Platform updates and seasonal game roundups`,
@@ -19,7 +20,7 @@ export async function GET() {
     '',
     '## Categories',
     ...categories.slice(0, 16).map(
-      (cat) => `- [${cat.name}](${SITE_CONFIG.url}/${cat.kind === 'game' ? 'games' : 'apps'}/${cat.slug}): ${cat.description}`
+      (cat) => `- [${cat.name}](${SITE_CONFIG.url}/${cat.kind === 'game' ? 'games' : cat.kind === 'pc' ? 'pc-apps' : 'apps'}/${cat.slug}): ${cat.description}`
     ),
     '',
     '## Featured Releases',
